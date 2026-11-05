@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estúdio de Virais</title>
-<meta name="description" content="Ebook Estúdio de Virais: dois formatos de vídeo viral feitos com IA, a série que o público escolhe e o vídeo 3D explicativo. Sem saber animar. R$ 27,90.">
+<meta name="description" content="Ebook Estúdio de Virais: o passo a passo das séries que o público escolhe, feitas só com IA. Sem saber animar. R$ 27,90.">
 <meta property="og:title" content="Faça vídeos virais só com o Claude">
-<meta property="og:description" content="Ebook de 72 páginas: o passo a passo da série do Caio e dos vídeos 3D do Juca. R$ 27,90, 7 dias de garantia.">
-<meta property="og:image" content="assets/tsunami.jpg">
+<meta property="og:description" content="Ebook de 72 páginas: o passo a passo das séries do Caio e da Lara. R$ 27,90, 7 dias de garantia.">
+<meta property="og:image" content="assets/lara3.jpg">
 <link rel="icon" href="assets/caio.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@ section{padding:96px 0}
 .btn-note{font-size:13px;color:var(--muted);margin-top:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dark .btn-note{color:var(--muted-light)}
 
-/* Seções escuras com grade de planta baixa (mesma do avatar do Juca) */
+/* Seções escuras com grade */
 .dark{background:var(--navy);color:#fff;position:relative;isolation:isolate}
 .dark::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}
 .dark .lead{color:var(--muted-light)}
@@ -80,7 +80,6 @@ section{padding:96px 0}
 .f1{top:12%;left:-28%}
 .f2{bottom:16%;right:-24%;animation-delay:-2s;background:var(--yellow)}
 .f2 small{color:#4a3a00}
-.juca-peek{position:absolute;bottom:-26px;left:-46px;width:110px;transform:rotate(-8deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));border-radius:50%}
 @keyframes bob{50%{transform:translateY(-8px)}}
 
 /* Faixa de temas */
@@ -248,14 +247,13 @@ footer a:first-child{margin-left:0}
   .btn{width:100%;font-size:17px;padding:17px 18px}
   .float{font-size:12px;padding:8px 10px}
   .f1{left:-14%;top:8%}.f2{right:-12%}
-  .juca-peek{width:84px;left:-24px}
   .price-card{padding:24px 18px}
   .turn{flex-direction:column;text-align:center}
   .step{padding:16px}
   .chain::before{left:35px}
 }
 
-/* ===== Dois formatos ===== */
+/* ===== Formatos ===== */
 .stage2{position:relative;justify-self:center;width:min(380px,86vw);height:min(560px,128vw)}
 .stage2 .phone{position:absolute;width:62%}
 .stage2 .phone.a{left:0;top:0;transform:rotate(-4deg);z-index:2}
@@ -347,10 +345,10 @@ footer a:first-child{margin-left:0}
     <div class="hero-txt">
       <span class="eyebrow">Ebook em PDF · 72 páginas</span>
       <h1>Faça vídeos virais <em>só com o Claude.</em></h1>
-      <p class="lead">Viu o vídeo do Caio ou do Juca? Este ebook ensina, passo a passo, a fazer vídeos iguais a esses. Sem saber animar, sem aparecer e sem gerador de imagem.</p>
+      <p class="lead">Viu a série do Caio ou da Lara? Este ebook ensina, passo a passo, a fazer séries iguais a essas. Sem saber animar, sem aparecer e sem gerador de imagem.</p>
       <div class="stats">
         <div><b>+100 mil</b><span>views no Dia 1 da série do Caio</span></div>
-        <div><b>29 mil</b><span>views no bunker zumbi do Juca</span></div>
+        <div><b>+50 mil</b><span>seguidores no perfil da série</span></div>
         <div><b>0</b><span>animadores e editores de vídeo</span></div>
       </div>
       <div class="hero-buy">
@@ -361,17 +359,17 @@ footer a:first-child{margin-left:0}
     </div>
     <div class="stage2">
       <div class="phone a"><video src="assets/serie.mp4" poster="assets/serie.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-      <div class="phone b"><video src="assets/bunker2.mp4" poster="assets/bunker2.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="phone b"><video src="assets/lara1.mp4" poster="assets/lara1.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
       <div class="float f1">+100 mil views<small>série do Caio, Dia 1</small></div>
-      <div class="float f2">29 mil views<small>bunker zumbi do Juca</small></div>
+      <div class="float f2">Temporada 2<small>a série da Lara</small></div>
     </div>
   </div>
 </section>
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>7 dias pra virar o jogo</span><span>O público escolhe</span><span>Comenta uma palavra</span><span>Sem gerador de imagem</span><span>Lentes ou cabelo?</span><span>Só com o Claude</span><span>+ Vídeos 3D</span>
-    <span>7 dias pra virar o jogo</span><span>O público escolhe</span><span>Comenta uma palavra</span><span>Sem gerador de imagem</span><span>Lentes ou cabelo?</span><span>Só com o Claude</span><span>+ Vídeos 3D</span>
+    <span>7 dias pra virar o jogo</span><span>O público escolhe</span><span>Comenta uma palavra</span><span>Sem gerador de imagem</span><span>Lentes ou cabelo?</span><span>Só com o Claude</span><span>Temporada 2: Lara</span>
+    <span>7 dias pra virar o jogo</span><span>O público escolhe</span><span>Comenta uma palavra</span><span>Sem gerador de imagem</span><span>Lentes ou cabelo?</span><span>Só com o Claude</span><span>Temporada 2: Lara</span>
   </div>
 </div>
 
@@ -381,13 +379,13 @@ footer a:first-child{margin-left:0}
     <div class="rv">
       <span class="eyebrow">O que você vai criar</span>
       <h2>A série que faz o público <span class="hl">voltar todo dia.</span></h2>
-      <p class="lead">Quem vota comenta, volta no dia seguinte pra ver o resultado e chama os amigos. É o formato que está fazendo o nosso perfil crescer. E o mesmo ebook ensina o formato 3D explicativo.</p>
+      <p class="lead">Quem vota comenta, volta no dia seguinte pra ver o resultado e chama os amigos. É o formato que está fazendo o nosso perfil crescer.</p>
     </div>
     <div class="formats">
       <article class="fmt b rv">
         <div class="media">
           <div class="mini"><video data-src="assets/serie.mp4" poster="assets/serie.jpg" muted loop playsinline preload="none"></video></div>
-          <div><span class="lbl">Formato 1</span><h3>Série que o público escolhe</h3><p>"Ele tem 7 dias pra virar o jogo." Cada vídeo é um dia, e a palavra mais comentada decide o próximo episódio.</p></div>
+          <div><span class="lbl">Temporada 1</span><h3>Série que o público escolhe</h3><p>"Ele tem 7 dias pra virar o jogo." Cada vídeo é um dia, e a palavra mais comentada decide o próximo episódio.</p></div>
         </div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Bíblia da série, mapa dos 7 dias e as votações</li>
@@ -399,16 +397,16 @@ footer a:first-child{margin-left:0}
       </article>
       <article class="fmt rv">
         <div class="media">
-          <div class="mini"><video data-src="assets/caixa.mp4" poster="assets/caixa.jpg" muted loop playsinline preload="none"></video></div>
-          <div><span class="lbl">Formato 2</span><h3>Vídeo 3D explicativo</h3><p>"Por que a caixa d'água fica lá em cima?" Uma cena 3D, uma câmera contínua e um roteiro em corrente que não deixa ninguém sair.</p></div>
+          <div class="mini"><video data-src="assets/lara3.mp4" poster="assets/lara3.jpg" muted loop playsinline preload="none"></video></div>
+          <div><span class="lbl">Temporada 2</span><h3>Troque o personagem, repita o sucesso</h3><p>"Ela tem 7 dias pra conquistar o Enzo." A Lara usa o mesmo método do Caio, com história, cenário e votações novas.</p></div>
         </div>
         <ul>
-          <li><svg><use href="#i-check"/></svg>O roteiro "Só que… / Então você… / Isso se chama…"</li>
-          <li><svg><use href="#i-check"/></svg>Cenas 3D feitas em código pelo Claude</li>
-          <li><svg><use href="#i-check"/></svg>Narração, legenda, som e capa</li>
-          <li><svg><use href="#i-check"/></svg>40 ideias de temas que funcionam</li>
+          <li><svg><use href="#i-check"/></svg>Como criar um personagem novo em minutos</li>
+          <li><svg><use href="#i-check"/></svg>Placar, celular e votação reaproveitados</li>
+          <li><svg><use href="#i-check"/></svg>Final de temporada que já vota a próxima</li>
+          <li><svg><use href="#i-check"/></svg>25 ideias de séries prontas para adaptar</li>
         </ul>
-        <div class="foot"><svg width="16" height="16" style="flex:none"><use href="#i-play"/></svg><span>Ideal para nichos de <b>curiosidade, ciência e "como funciona"</b></span></div>
+        <div class="foot"><svg width="16" height="16" style="flex:none"><use href="#i-play"/></svg><span>Ideal para <b>manter o perfil crescendo depois do Dia 7</b></span></div>
       </article>
     </div>
   </div>
@@ -443,15 +441,15 @@ footer a:first-child{margin-left:0}
     <div class="rv">
       <span class="eyebrow">Os vídeos dos nossos canais</span>
       <h2>Todos feitos com o método do ebook.</h2>
-      <p class="lead">A série interativa do Caio e os vídeos 3D do Juca. Esse é o padrão que você vai aprender a reproduzir.</p>
+      <p class="lead">As séries do Caio e da Lara, dos nossos perfis. Esse é o padrão que você vai aprender a reproduzir.</p>
     </div>
     <div class="reels">
       <figure class="reel serie rv"><video data-src="assets/serie.mp4" poster="assets/serie.jpg" muted loop playsinline preload="none"></video><figcaption><small>Série interativa</small>Dia 1: 7 dias pra virar o jogo</figcaption></figure>
-      <figure class="reel serie rv"><img src="assets/cena_corredor.jpg" alt="Cena do corredor da série"><figcaption><small>Série interativa</small>Cenários e personagens em código</figcaption></figure>
-      <figure class="reel serie rv"><img src="assets/cena_celular.jpg" alt="Chat no celular da série"><figcaption><small>Série interativa</small>O chat que fecha cada dia</figcaption></figure>
-      <figure class="reel serie rv"><img src="assets/cena_votacao.jpg" alt="Tela de votação da série"><figcaption><small>Série interativa</small>Lentes ou cabelo? O público decide</figcaption></figure>
-      <figure class="reel rv"><video data-src="assets/tsunami.mp4" poster="assets/tsunami.jpg" muted loop playsinline preload="none"></video><figcaption><small>Formato 2 · 3D</small>Casa à prova de tsunami</figcaption></figure>
-      <figure class="reel rv"><video data-src="assets/bunker2.mp4" poster="assets/bunker2.jpg" muted loop playsinline preload="none"></video><figcaption><small>Formato 2 · 3D</small>Bunker zumbi: água e luz</figcaption></figure>
+      <figure class="reel serie rv"><video data-src="assets/caio4.mp4" poster="assets/caio4.jpg" muted loop playsinline preload="none"></video><figcaption><small>Temporada 1</small>Caio, Dia 4</figcaption></figure>
+      <figure class="reel serie rv"><video data-src="assets/caio7.mp4" poster="assets/caio7.jpg" muted loop playsinline preload="none"></video><figcaption><small>Temporada 1</small>Caio, Dia 7: a final</figcaption></figure>
+      <figure class="reel serie rv"><video data-src="assets/lara6.mp4" poster="assets/lara6.jpg" muted loop playsinline preload="none"></video><figcaption><small>Temporada 2</small>Lara, Dia 6</figcaption></figure>
+      <figure class="reel serie rv"><video data-src="assets/lara3.mp4" poster="assets/lara3.jpg" muted loop playsinline preload="none"></video><figcaption><small>Temporada 2</small>Lara, Dia 3</figcaption></figure>
+      <figure class="reel serie rv"><video data-src="assets/lara5.mp4" poster="assets/lara5.jpg" muted loop playsinline preload="none"></video><figcaption><small>Temporada 2</small>Lara, Dia 5</figcaption></figure>
     </div>
     <p class="proof-note"><svg><use href="#i-play"/></svg>Cenas reais dos nossos vídeos, feitas sem animador e sem editor de vídeo</p>
   </div>
@@ -482,15 +480,15 @@ footer a:first-child{margin-left:0}
     <div class="rv">
       <span class="eyebrow">O que tem dentro</span>
       <h2>72 páginas, do zero ao vídeo postado.</h2>
-      <p class="lead">Um ebook colorido, com sumário clicável, telas ilustradas e prompts prontos para copiar e colar. Você monta o estúdio uma vez e usa nos dois formatos.</p>
+      <p class="lead">Um ebook colorido, com sumário clicável, telas ilustradas e prompts prontos para copiar e colar. Você monta o estúdio uma vez e usa em todas as séries.</p>
     </div>
     <div class="modules">
       <div class="mod rv"><div class="num">P1</div><div><h3>Criando as contas</h3><p>Gmail, Claude, ElevenLabs e os perfis nas redes, com cada clique mostrado.</p></div></div>
       <div class="mod rv"><div class="num">P2</div><div><h3>Montando o estúdio no Claude</h3><p>Conectores, projeto, instruções e o teste que prova que tudo funciona.</p></div></div>
-      <div class="mod rv" style="border-color:var(--ink)"><div class="num">P3</div><div><h3>Formato 1: a série "você decide"</h3><p>Por que viraliza e como estudar referências sem copiar.</p></div></div>
+      <div class="mod rv" style="border-color:var(--ink)"><div class="num">P3</div><div><h3>A série "você decide"</h3><p>Por que viraliza e como estudar referências sem copiar.</p></div></div>
       <div class="mod rv" style="border-color:var(--ink)"><div class="num">P4</div><div><h3>Criando a sua série</h3><p>Bíblia da série, mapa dos 7 dias, anatomia do Dia 1 e as votações.</p></div></div>
       <div class="mod rv" style="border-color:var(--ink)"><div class="num">P5</div><div><h3>A série inteira só com o Claude</h3><p>Personagem em código, cenários, narração, legendas, placar, som, render e capa. Sem gerador de imagem.</p></div></div>
-      <div class="mod rv"><div class="num">P6</div><div><h3>Formato 2: o vídeo 3D</h3><p>O projeto 3D e os 8 prompts: roteiro em corrente, narração, cenas 3D em código, legenda, capa e ajustes.</p></div></div>
+      <div class="mod rv"><div class="num">P6</div><div><h3>Bônus: o vídeo 3D explicativo</h3><p>O projeto 3D e os 8 prompts: roteiro em corrente, narração, cenas 3D em código, legenda, capa e ajustes.</p></div></div>
       <div class="mod rv"><div class="num">P7</div><div><h3>Postando e crescendo</h3><p>Textos por rede, contar votos, ler os números e ganhar dinheiro.</p></div></div>
       <div class="mod rv"><div class="num">P8</div><div><h3>Créditos e economia</h3><p>O custo real de cada vídeo e 12 truques para gastar menos.</p></div></div>
       <div class="mod mod-bonus rv"><div class="num">+</div><div><h3>Bônus: material pronto</h3><p>Biblioteca de prompts, 25 ideias de séries, 40 temas para vídeos 3D, checklist, problemas e soluções e glossário.</p></div></div>
@@ -541,13 +539,13 @@ footer a:first-child{margin-left:0}
     </div>
     <div class="rv">
       <div class="price-card">
-        <span class="combo-tag">Ebook · 2 formatos</span>
-        <h3>Os dois formatos num ebook só</h3>
+        <span class="combo-tag">Ebook · série interativa</span>
+        <h3>O método completo num ebook só</h3>
         <ul class="checks">
           <li><svg><use href="#i-check"/></svg><span><b>Ebook de 72 páginas</b>, colorido e com sumário clicável</span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Formato 1:</b> a série que o público escolhe</span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Formato 2:</b> o vídeo 3D explicativo</span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Todos os prompts da produção</b> dos dois formatos</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>A série que o público escolhe</b>, do Dia 1 ao final da temporada</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Bônus:</b> o formato de vídeo 3D explicativo</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Todos os prompts da produção</b>, prontos pra copiar</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>O vídeo inteiro só com o Claude</b>, sem gerador de imagem</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>40 ideias de temas + 25 ideias de séries</b></span></li>
           
@@ -589,9 +587,9 @@ footer a:first-child{margin-left:0}
     <div class="faq">
       <details><summary>Preciso saber Blender, animação ou programação?</summary><p>Não. O método foi pensado justamente para quem nunca abriu um programa 3D. A parte técnica fica com as ferramentas de IA, e você decide e aprova.</p></details>
       <details><summary>Preciso de um computador potente?</summary><p>Não. Um computador comum resolve, e boa parte dá para fazer até pelo celular. Nada no método depende de placa de vídeo.</p></details>
-      <details><summary>Qual dos dois formatos eu faço primeiro?</summary><p>A série interativa gera muito comentário e faz o público voltar todo dia. O vídeo 3D explicativo é ótimo para nichos de curiosidade e "como funciona". O estúdio é o mesmo para os dois, então você pode testar qual funciona melhor no seu perfil.</p></details>
-      <details><summary>Só serve para vídeos de construção?</summary><p>Não. O formato 3D funciona para qualquer tema que dá para explicar com imagem, e a série funciona com qualquer personagem, meta e prazo. Os nossos exemplos são só o ponto de partida.</p></details>
-      <details><summary>Vou precisar pagar alguma ferramenta?</summary><p>Os métodos usam o Claude e a ElevenLabs (voz). A OpenArt aparece só como opção: os dois formatos podem ser feitos sem gerador de imagem. Todas têm plano gratuito para testar, e o ebook mostra o custo real de cada vídeo e 12 truques para gastar menos.</p></details>
+      <details><summary>Funciona com outro personagem e outra história?</summary><p>Sim. A Lara, da temporada 2, foi feita com o mesmo método do Caio. O ebook mostra como criar o seu personagem, a meta, o prazo e as votações, e traz 25 ideias de séries para adaptar.</p></details>
+      <details><summary>Serve para qualquer nicho?</summary><p>Sim. A série funciona com qualquer personagem, meta e prazo: glow up, faculdade, academia, negócio, viagem. Os nossos exemplos são só o ponto de partida.</p></details>
+      <details><summary>Vou precisar pagar alguma ferramenta?</summary><p>Os métodos usam o Claude e a ElevenLabs (voz). A OpenArt aparece só como opção: a série pode ser feita sem gerador de imagem. Todas têm plano gratuito para testar, e o ebook mostra o custo real de cada vídeo e 12 truques para gastar menos.</p></details>
       <details><summary>Como recebo o ebook?</summary><p>Logo depois da confirmação do pagamento, a Kiwify envia o acesso para o seu e-mail, com o PDF na área de membros. No Pix costuma ser na hora.</p></details>
       <details><summary>O ebook garante que meu vídeo vai viralizar?</summary><p>Ninguém pode garantir isso com honestidade. O que o ebook entrega é o método e o padrão de qualidade dos nossos vídeos. Constância e escolha de tema ficam por sua conta, e o ebook ajuda bastante nas duas.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso pela Kiwify e recebe o valor inteiro de volta.</p></details>
@@ -602,7 +600,7 @@ footer a:first-child{margin-left:0}
 <!-- FINAL -->
 <section class="dark final">
   <div class="wrap rv">
-    <div style="display:flex;justify-content:center;gap:10px"><img class="j" src="assets/juca.png" alt="" style="margin:0 0 18px"><img class="j" src="assets/caio.png" alt="" style="margin:0 0 18px;background:#7fd3ff;object-fit:cover"></div>
+    <div style="display:flex;justify-content:center;gap:10px"><img class="j" src="assets/caio.png" alt="" style="margin:0 0 18px;background:#7fd3ff;object-fit:cover"></div>
     <h2>O Dia 1 da sua série pode sair hoje.</h2>
     <p class="lead">Por menos que uma pizza, você leva os dois métodos que usamos todo dia nos nossos canais.</p>
     <a class="btn js-buy" href="#">Quero o ebook por <span class="js-price">R$ 27,90</span> <svg><use href="#i-arrow"/></svg></a>
