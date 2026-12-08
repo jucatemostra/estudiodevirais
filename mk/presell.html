@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprenda a se maquiar como profissional, em casa</title>
+<meta name="description" content="Pele que dura o dia todo, olho esfumado sem borrar e um kit básico sem gastar muito. Veja como funciona o curso online de automaquiagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f2;--ink:#2b1d1a;--muted:#6f5d58;--rose:#c46b62;--rose2:#e8b4a6;--nude:#f1ddd2;--line:#ead8cf;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(32px,7vw,48px)}
+h2{font-size:clamp(26px,5.4vw,34px);margin-bottom:14px}
+em{font-style:italic;color:var(--rose)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+section{padding:54px 0}
+.top{background:linear-gradient(180deg,#f6e6dd 0%,var(--bg) 100%);padding:46px 0 30px}
+.lead{font-size:19px;color:var(--muted);margin:18px 0 26px}
+.swatch{display:flex;gap:10px;margin:0 0 22px}
+.swatch i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.btn{display:block;text-align:center;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 22px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(196,107,98,.8);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.note{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
+.pain{display:grid;gap:12px;margin-top:20px}
+.pain div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.pain b{display:block}
+.pain span{color:var(--muted);font-size:15px}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;background:var(--nude);display:grid;place-items:center;color:var(--rose);font-weight:700}
+.mods{counter-reset:m;display:grid;gap:12px;margin-top:20px}
+.mods li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
+.mods li:before{counter-increment:m;content:counter(m,decimal-leading-zero);position:absolute;left:18px;top:15px;font-family:Fraunces,serif;font-size:22px;color:var(--rose)}
+.mods li b{display:block}
+.mods li span{color:var(--muted);font-size:15px}
+.dark{background:var(--ink);color:#fff}
+.dark p{color:#e9dcd6}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.facts div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--rose2)}
+.facts span{font-size:14px;color:#e9dcd6}
+.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 40px -30px rgba(43,29,26,.5)}
+.price .big{font-family:Fraunces,serif;font-size:46px;font-weight:700;margin:6px 0}
+.price .big small{font-size:20px}
+.price ul{list-style:none;text-align:left;margin:18px 0 22px;display:grid;gap:8px}
+.price li{padding-left:28px;position:relative}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--rose);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+footer{font-size:12px;color:var(--muted);padding:30px 0 90px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,242,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:none}
+.bar.show{display:block}
+.bar .btn{font-size:16px;padding:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+.hero figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/14;background:#e9d3c8;box-shadow:0 18px 36px -22px rgba(43,29,26,.6)}
+.hero video,.hero img,.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.hero figcaption,.shots figcaption{position:absolute;left:8px;bottom:8px;background:rgba(43,29,26,.72);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}
+.demo{font-size:11px;color:var(--muted);text-align:center;margin:-12px 0 18px}
+.pricehint{display:flex;justify-content:center;gap:8px;align-items:baseline;margin:-8px 0 16px;font-size:15px;color:var(--muted)}
+.pricehint b{color:var(--ink);font-size:18px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.shots figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="swatch" aria-hidden="true"><i style="background:#f3d3c2"></i><i style="background:#e0ad94"></i><i style="background:#c46b62"></i><i style="background:#8c4a45"></i><i style="background:#3a2622"></i></div>
+    <div class="hero">
+      <figure><video src="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/hero1.mp4" poster="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/poster1.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>Pele e contorno</figcaption></figure>
+      <figure><video src="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/hero4.mp4" poster="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/festa.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>Look de festa</figcaption></figure>
+    </div>
+    <p class="demo">Imagens ilustrativas de demonstração</p>
+    <span class="tag">Pras festas de fim de ano e pro dia a dia</span>
+    <h1>Sua maquiagem durando <em>o dia inteiro</em>, feita por você mesma.</h1>
+    <p class="lead">Sem pagar maquiadora a cada evento e sem comprar produto caro que fica parado na gaveta. Um passo a passo pra quem quer se maquiar com técnica de profissional, em casa.</p>
+    <p class="pricehint">Curso completo por <b>12x de R$ 15,20</b></p>
+    <a class="btn js-cta" href="#">Quero aprender em casa</a>
+    <p class="note">Abre a página oficial do curso, com acesso por 1 ano</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Você se identifica?</span>
+    <h2>Se maquiar não deveria dar tanto trabalho.</h2>
+    <div class="pain">
+      <div><span class="dot">1</span><p><b>A base derrete antes do almoço</b><span>Pele oleosa, rachando ou marcando as linhas no meio do dia.</span></p></div>
+      <div><span class="dot">2</span><p><b>O olho nunca fica igual ao vídeo</b><span>O esfumado borra, o delineado sai torto e o cílio descola.</span></p></div>
+      <div><span class="dot">3</span><p><b>Não sabe o que comprar</b><span>Tem um monte de produto e mesmo assim falta o que importa.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="tag">O que você aprende</span>
+    <h2>Do preparo da pele ao olho de festa.</h2>
+    <ol class="mods">
+      <li><b>Pele resistente</b><span>Produtos e técnicas de preparo pra maquiagem durar.</span></li>
+      <li><b>Colorimetria</b><span>O básico pra acertar o tom da base e das cores.</span></li>
+      <li><b>Base, contorno e blush</b><span>Onde aplicar e as formas certas de espalhar.</span></li>
+      <li><b>Olhos e sobrancelhas</b><span>Esfumado clássico, olho com glitter, foxy eyes e delineados.</span></li>
+      <li><b>Cílios postiços</b><span>Modelos e como aplicar sem descolar.</span></li>
+      <li><b>Pincéis, esponjas e kit básico</b><span>O que cada um faz e como montar o seu kit sem gastar muito.</span></li>
+    </ol>
+    <div class="shots">
+      <figure><img src="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/pele.jpg" alt="Aplicando base com esponja" loading="lazy"><figcaption>Pele</figcaption></figure>
+      <figure><img src="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/olho.jpg" alt="Esfumado nos olhos" loading="lazy"><figcaption>Esfumado</figcaption></figure>
+      <figure><img src="https://cdn.jsdelivr.net/gh/jucatemostra/estudiodevirais@5f407c830021a57f6216096819671e00eb023bcc/mk/festa.jpg" alt="Maquiagem de festa pronta" loading="lazy"><figcaption>Festa</figcaption></figure>
+    </div>
+    <p class="demo" style="margin-top:8px">Imagens ilustrativas de demonstração</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <span class="tag" style="color:var(--rose2)">Quem ensina</span>
+    <h2>Uma maquiadora que atende noivas e formandas há anos.</h2>
+    <p>Ela trabalha com beleza desde os 17 anos e ensina no curso as mesmas técnicas que usa no dia a dia com as clientes.</p>
+    <div class="facts">
+      <div><b>+5.000</b><span>alunas, segundo a página oficial</span></div>
+      <div><b>1 ano</b><span>de acesso, no celular, tablet ou computador</span></div>
+      <div><b>Certificado</b><span>emitido no fim do curso</span></div>
+      <div><b>Presente</b><span>dá pra comprar no e-mail de outra pessoa</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="price">
+      <span class="tag">Valor na página oficial hoje</span>
+      <div class="big"><small>R$</small> 147</div>
+      <p style="color:var(--muted)">ou 12x de R$ 15,20 no cartão</p>
+      <ul>
+        <li>Curso completo de automaquiagem</li>
+        <li>Acesso por 1 ano, enviado por e-mail</li>
+        <li>Certificado de conclusão</li>
+        <li>Compra pela Kiwify, com Pix ou cartão</li>
+      </ul>
+      <a class="btn js-cta" href="#">Ver o curso na página oficial</a>
+      <p class="note">O preço pode mudar. Vale o que aparecer na página oficial.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Dúvidas</h2>
+    <details><summary>Preciso ter muita maquiagem?</summary><p>Não. Um dos módulos ensina a montar um kit básico sem gastar muito.</p></details>
+    <details><summary>Serve pra quem nunca se maquiou?</summary><p>Sim. O curso começa pelo preparo da pele e pela escolha dos produtos.</p></details>
+    <details><summary>Por quanto tempo posso assistir?</summary><p>1 ano de acesso, pelo e-mail que você cadastrar na compra.</p></details>
+    <details><summary>Posso dar de presente?</summary><p>Pode. Na compra, é só colocar o e-mail de quem vai receber.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Esta é uma página independente de divulgação. O curso é vendido e entregue pela produtora na plataforma Kiwify. Resultados dependem da prática de cada pessoa.</div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn js-cta" href="#">Quero aprender · 12x R$ 15,20</a></div>
+
+<script>
+// Link de afiliado da Kiwify (entra aqui quando a afiliação for aprovada).
+const LINK_AFILIADO = "";
+document.querySelectorAll(".js-cta").forEach(a=>{ if(LINK_AFILIADO){a.href=LINK_AFILIADO;a.rel="noopener";} });
+const bar=document.getElementById("bar"), topo=document.querySelector(".top");
+new IntersectionObserver(([e])=>bar.classList.toggle("show",!e.isIntersecting)).observe(topo);
+</script>
+</body>
+</html>
