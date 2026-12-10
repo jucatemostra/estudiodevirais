@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumo · Teste de carreira em 10 minutos</title>
+<meta name="description" content="Descubra as profissões que mais combinam com você. Teste vocacional gratuito em 10 minutos.">
+<link rel="stylesheet" href="estilo.css">
+</head><body><div class="wrap">
+<div class="logo"><i></i><b>Rumo</b></div>
+
+<!-- INÍCIO -->
+<section id="s-ini">
+ <h1>Descubra a profissão que combina com você em 10 minutos</h1>
+ <p class="mut">38 perguntas rápidas sobre o que você gosta de fazer. No final, você vê seu perfil e as profissões mais compatíveis com o seu jeito.</p>
+ <div class="card"><ul class="lista">
+  <li>Baseado no modelo RIASEC de Holland, o mais usado em orientação vocacional no mundo</li>
+  <li>Mais de 75 profissões e cursos analisados</li>
+  <li>Serve para quem vai fazer ENEM, está em dúvida na faculdade ou quer mudar de área</li>
+ </ul></div>
+ <button class="btn" onclick="ir('s-dados')">Começar o teste grátis</button>
+ <p class="mut" style="text-align:center;font-size:14px;margin-top:10px">Sem cadastro. Leva cerca de 10 minutos.</p>
+</section>
+
+<!-- DADOS -->
+<section id="s-dados" class="hide">
+ <h2 style="margin-top:24px">Antes de começar</h2>
+ <p class="mut">Isso ajuda a personalizar seu resultado.</p>
+ <label><b>Seu primeiro nome</b> <span class="mut">(opcional)</span></label>
+ <input type="text" id="nome" maxlength="30" placeholder="Ex.: Ana">
+ <p style="margin-top:18px"><b>Qual é o seu momento?</b></p>
+ <div class="ops" id="sit"></div>
+ <p style="margin-top:18px"><b>Quanto tempo você topa estudar antes de trabalhar na área?</b></p>
+ <div class="ops" id="form"></div>
+ <button class="btn" style="margin-top:18px" onclick="comecar()">Ir para as perguntas</button>
+</section>
+
+<!-- PERGUNTAS -->
+<section id="s-q" class="hide">
+ <div class="prog"><div id="barra"></div></div>
+ <div class="mut" style="font-size:14px" id="cont"></div>
+ <div class="q" id="pergunta"></div>
+ <div class="ops" id="opcoes"></div>
+ <button class="voltar" onclick="voltar()">← Voltar</button>
+</section>
+
+<!-- CALCULANDO -->
+<section id="s-calc" class="hide" style="text-align:center">
+ <div class="spin"></div>
+ <h2 id="calctx">Analisando suas respostas...</h2>
+</section>
+
+<!-- RESULTADO GRÁTIS -->
+<section id="s-res" class="hide">
+ <p class="mut" style="margin-top:22px" id="ola"></p>
+ <h1 style="margin-top:4px" id="perfil"></h1>
+ <p id="frase"></p>
+ <div class="card"><h3>Seu mapa de interesses</h3><div id="barras"></div></div>
+ <div class="card">
+  <h3>Suas profissões mais compatíveis</h3>
+  <div id="top"></div>
+  <p class="mut" style="font-size:14px;margin-top:8px">Mais 14 profissões no relatório completo.</p>
+ </div>
+ <div class="card" style="border:2px solid var(--roxo)">
+  <h2>Relatório completo</h2>
+  <ul class="lista">
+   <li>Suas 15 profissões mais compatíveis, com nota de 0 a 100</li>
+   <li>O que cada uma faz e qual formação exige (faculdade, técnico ou curso rápido)</li>
+   <li>Seus pontos fortes e o que te motiva de verdade</li>
+   <li>Seu jeito de trabalhar: ambiente, ritmo, equipe e liderança</li>
+   <li>As profissões que tendem a te frustrar</li>
+   <li>Um plano de 30 dias para testar sua escolha antes de decidir</li>
+  </ul>
+  <div class="preco"><b id="preco"></b><span class="mut">pagamento único, acesso na hora · Pix ou cartão</span></div>
+  <a class="btn" id="comprar" href="#">Quero meu relatório completo</a>
+  <p class="mut" style="font-size:13px;text-align:center;margin-top:10px">Garantia de 7 dias: se não gostar, devolvemos seu dinheiro.</p>
+ </div>
+ <div class="card">
+  <p style="font-size:14px"><b>Guarde o código do seu resultado.</b> Ele abre seu relatório em qualquer aparelho depois da compra:</p>
+  <span class="code" id="codigo"></span>
+ </div>
+</section>
+
+<div class="rod">Rumo é um teste de orientação e não substitui o acompanhamento de um orientador profissional.<br><a href="privacidade.html">Privacidade</a></div>
+</div>
+<script src="perguntas.js"></script><script src="profissoes.js"></script><script src="tipos.js"></script><script src="motor.js"></script>
+<script>
+const PRECO='R$ 27,90';
+const CHECKOUT='https://pay.kiwify.com.br/1blEkuV';
+let i=0,resp=[],sit=-1,form=-1;
+function ir(id){document.querySelectorAll('section').forEach(s=>s.classList.add('hide'));document.getElementById(id).classList.remove('hide');scrollTo(0,0)}
+function grupo(el,itens,cb){const d=document.getElementById(el);itens.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{[...d.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(k)};d.appendChild(b)})}
+grupo('sit',Object.values(SITUACOES),k=>sit=k);
+grupo('form',['Até 1 ano (curso rápido)','2 a 3 anos (técnico ou tecnólogo)','4 anos ou mais (faculdade)','Ainda não sei'],k=>form=k);
+function comecar(){if(sit<0||form<0){alert('Escolha uma opção em cada pergunta 🙂');return}localStorage.setItem('rumo_nome',document.getElementById('nome').value.trim());i=0;resp=[];ir('s-q');mostrar()}
+function mostrar(){const p=PERGUNTAS[i];document.getElementById('barra').style.width=(i/PERGUNTAS.length*100)+'%';
+ document.getElementById('cont').textContent=`Pergunta ${i+1} de ${PERGUNTAS.length}`;
+ document.getElementById('pergunta').textContent=p.q;const o=document.getElementById('opcoes');o.innerHTML='';
+ ['😣','🙁','😐','🙂','😍'].forEach((e,k)=>{const b=document.createElement('button');b.innerHTML=`<span>${e}</span>${OPCOES[k]}`;if(resp[i]===k)b.classList.add('on');b.onclick=()=>{b.classList.add('on');resp[i]=k;setTimeout(()=>{i++;i<PERGUNTAS.length?mostrar():calcular()},180)};o.appendChild(b)})}
+function voltar(){if(i>0){i--;mostrar()}else ir('s-dados')}
+function calcular(){ir('s-calc');const tx=['Analisando suas respostas...','Montando seu mapa de interesses...','Comparando com 75 profissões...'];let k=0;const t=setInterval(()=>{k++;if(k<tx.length)document.getElementById('calctx').textContent=tx[k];else{clearInterval(t);resultado()}},1300)}
+function resultado(){
+ const s=MOTOR.calcular(resp);const code=MOTOR.codificar(s,sit,form);localStorage.setItem('rumo_codigo',code);
+ const t=MOTOR.topTipos(s),a=TIPOS[t[0]],b=TIPOS[t[1]],nome=localStorage.getItem('rumo_nome');
+ document.getElementById('ola').textContent=(nome?nome+', seu':'Seu')+' perfil é';
+ document.getElementById('perfil').innerHTML=`${a.emoji} ${a.nome} + ${b.nome}`;
+ document.getElementById('frase').textContent=a.frase;
+ document.getElementById('barras').innerHTML=t.map(k=>`<div class="barra"><span class="nm">${TIPOS[k].emoji} ${TIPOS[k].nome}</span><span class="tr"><div style="width:${s[k]}%;background:${TIPOS[k].cor}"></div></span><span class="v">${s[k]}</span></div>`).join('');
+ const r=MOTOR.ranking(s,form);
+ document.getElementById('top').innerHTML=r.slice(0,4).map((p,k)=>`<div class="prof"><span class="${k?'blur':''}"><b>${k+1}. ${k?'Profissão secreta':p.n}</b><br><span class="mut" style="font-size:14px">${k?'Área escondida':p.a}</span></span><span class="pct ${k?'blur':''}">${p.pct}%</span></div>`).join('');
+ document.getElementById('codigo').textContent=code;document.getElementById('preco').textContent=PRECO;
+ document.getElementById('comprar').href=CHECKOUT;
+ ir('s-res');
+}
+</script>
+</body></html>

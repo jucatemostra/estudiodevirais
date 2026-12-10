@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Seu relatório completo · Rumo</title>
+<link rel="stylesheet" href="../estilo.css">
+<style>
+.sec{margin-top:30px}.sec>h2{border-left:5px solid var(--roxo);padding-left:10px}
+.tipo{border-radius:18px;padding:18px;color:#fff;margin:14px 0}
+.tipo h3{font-size:20px}.tipo ul{margin:8px 0 0 18px}
+.pr{padding:14px 0;border-bottom:1px solid #eeecf6}.pr:last-child{border:0}
+.pr .hd{display:flex;justify-content:space-between;gap:10px}
+.mini{height:6px;background:#eeecf6;border-radius:6px;margin:6px 0 8px;overflow:hidden}.mini div{height:100%;background:linear-gradient(90deg,var(--roxo),#e0479e)}
+.sem{display:flex;gap:12px;margin:12px 0}.sem b{flex:0 0 84px;color:var(--roxo);white-space:nowrap}
+.esc{margin:12px 0}.esc .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.esc .tr{height:10px;background:#eeecf6;border-radius:9px;position:relative;margin:4px 0 6px}
+.esc .tr i{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--roxo);border:3px solid #fff;box-shadow:0 1px 4px #0003;margin-left:-9px}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.tipo{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head><body><div class="wrap">
+<div class="logo"><i></i><b>Rumo</b></div>
+
+<section id="s-cod" class="hide">
+ <h2 style="margin-top:26px">Abrir meu relatório</h2>
+ <p class="mut">Digite o código que apareceu no final do seu teste (ex.: AB12-CD34-EF567).</p>
+ <input type="text" id="cod" placeholder="XXXX-XXXX-XXXXX" style="text-transform:uppercase">
+ <button class="btn" style="margin-top:12px" onclick="abrir()">Abrir relatório</button>
+ <p class="mut" style="margin-top:16px;font-size:14px">Perdeu o código? Faça o teste de novo <a href="../">aqui</a> e volte para esta página no mesmo aparelho: o relatório abre sozinho.</p>
+</section>
+
+<section id="s-rel" class="hide"><div id="rel"></div>
+ <button class="btn noprint" style="margin-top:26px" onclick="print()">Salvar em PDF</button>
+ <p class="mut noprint" style="font-size:13px;text-align:center;margin-top:8px">No celular: Compartilhar → Imprimir → Salvar como PDF.</p>
+</section>
+<div class="rod">Este relatório é uma ferramenta de autoconhecimento e orientação. Ele não substitui o acompanhamento de um orientador profissional ou psicólogo.</div>
+</div>
+<script src="../perguntas.js"></script><script src="../profissoes.js"></script><script src="../tipos.js"></script><script src="../motor.js"></script>
+<script>
+const FORM={S:'Faculdade',T:'Técnico / tecnólogo',L:'Curso rápido / livre'};
+function abrir(c){const d=MOTOR.decodificar(c||document.getElementById('cod').value);if(!d){alert('Código inválido. Confira as letras e números.');return}
+ localStorage.setItem('rumo_codigo',MOTOR.codificar(d.s,d.sit,d.form));montar(d)}
+const salvo=localStorage.getItem('rumo_codigo');
+if(salvo&&MOTOR.decodificar(salvo))montar(MOTOR.decodificar(salvo));else document.getElementById('s-cod').classList.remove('hide');
+
+function montar({s,sit,form}){
+ const nome=localStorage.getItem('rumo_nome')||'';
+ const t=MOTOR.topTipos(s),r=MOTOR.ranking(s,form),top=r.slice(0,15),pior=r.slice(-5).reverse();
+ const A=TIPOS[t[0]],B=TIPOS[t[1]],C=TIPOS[t[2]];
+ const hoje=new Date().toLocaleDateString('pt-BR');
+ const areas={};top.slice(0,10).forEach(p=>areas[p.a]=(areas[p.a]||0)+1);
+ const areasTop=Object.entries(areas).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]);
+ const esc=k=>{const v=s[k],e=ESTILOS[k];return `<div class="esc"><b>${e.nome}</b><div class="lb"><span>${{P:'Sozinho(a)',O:'Liberdade',V:'Estável',L:'Especialista'}[k]}</span><span>${{P:'Com pessoas',O:'Estrutura',V:'Dinâmico',L:'Líder'}[k]}</span></div><div class="tr"><i style="left:${v}%"></i></div><p style="font-size:15px">${v>=50?e.alto:e.baixo}</p></div>`};
+ const plano={
+  0:['Leia a descrição das suas 5 primeiras profissões e marque as 3 que mais te animam. Pesquise as notas de corte desses cursos no SISU da sua região.',
+     `Teste na prática: ${top[0].p}`,
+     `Converse com alguém que trabalha como ${top[1].n.split(' /')[0]} ou ${top[2].n.split(' /')[0]}. Pergunte o que ninguém conta sobre a rotina.`,
+     'Monte sua estratégia: uma 1ª opção que você ama e uma 2ª opção da mesma área com nota de corte menor. Considere também um tecnólogo da área como plano B.'],
+  1:['Compare suas 5 primeiras profissões com o curso que você faz hoje. Quantas delas o seu curso já te aproxima?',
+     `Teste na prática: ${top[0].p}`,
+     'Procure um estágio, projeto de extensão ou matéria optativa ligada ao seu perfil antes de pensar em trancar.',
+     'Decida com dados: se 3 das suas 5 primeiras profissões estão fora do seu curso, converse com a coordenação sobre transferência ou segunda graduação.'],
+  2:['Liste o que você já sabe fazer no trabalho atual que se conecta com suas 5 primeiras profissões. Quase sempre há uma ponte.',
+     `Teste na prática, sem largar nada: ${top[0].p}`,
+     `Faça um curso curto e barato ligado a ${top[1].n.split(' /')[0]} e veja se continua animado(a) depois da 2ª semana.`,
+     'Monte o plano de transição: quanto você precisa guardar, qual formação mínima, e uma data para a primeira candidatura ou primeiro cliente.'],
+  3:['Escolha, entre as suas 15 profissões, as que pedem curso rápido ou técnico. Elas são o caminho mais curto para o primeiro emprego.',
+     `Teste na prática: ${top[0].p}`,
+     'Monte um currículo destacando seus pontos fortes deste relatório (eles viram frases prontas para a entrevista).',
+     'Candidate-se a 10 vagas ou oportunidades de entrada na área por semana e registre as respostas.']};
+ const ps=plano[sit]||plano[0];
+ document.getElementById('rel').innerHTML=`
+ <p class="mut" style="margin-top:20px">Relatório de perfil profissional${nome?' de <b>'+nome+'</b>':''} · ${hoje}</p>
+ <h1 style="margin-top:4px">${A.emoji} ${A.nome} + ${B.nome}</h1>
+ <p style="font-size:18px">${A.frase}</p>
+ <div class="card"><h3>Seu mapa de interesses</h3>${t.map(k=>`<div class="barra"><span class="nm">${TIPOS[k].emoji} ${TIPOS[k].nome}</span><span class="tr"><div style="width:${s[k]}%;background:${TIPOS[k].cor}"></div></span><span class="v">${s[k]}</span></div>`).join('')}
+ <p class="mut" style="font-size:14px;margin-top:10px">Quanto maior a barra, mais você se identifica com as atividades daquele tipo. O que define seu perfil é a combinação dos dois ou três primeiros.</p></div>
+
+ <div class="sec"><h2>Quem você é no trabalho</h2>
+ ${[A,B].map((T,k)=>`<div class="tipo" style="background:${T.cor}"><span style="opacity:.85;font-size:13px;font-weight:700">${k?'SEU 2º TIPO':'SEU TIPO PRINCIPAL'}</span><h3>${T.emoji} ${T.nome}</h3><p>${T.desc}</p><b>Pontos fortes</b><ul>${T.fortes.map(f=>`<li>${f}</li>`).join('')}</ul><p style="margin-top:8px"><b>O que te motiva:</b> ${T.motiva}</p></div>`).join('')}
+ <div class="card"><h3>A combinação ${A.nome} + ${B.nome}</h3><p>Seu perfil junta a vontade de <b>${A.gosto}</b> com o gosto por <b>${B.gosto}</b>. Profissões que unem as duas coisas tendem a te dar energia por muito mais tempo do que as que usam só uma delas.</p>
+ <p>Seu terceiro tipo é <b>${C.nome}</b>: ele não é o centro, mas pode ser o seu diferencial dentro da profissão que escolher.</p></div></div>
+
+ <div class="sec"><h2>Suas 15 profissões mais compatíveis</h2>
+ <p class="mut">As áreas que mais aparecem para você: <b>${areasTop.join(', ')}</b>.</p>
+ <div class="card">${top.map((p,k)=>`<div class="pr"><div class="hd"><b>${k+1}. ${p.n}</b><span class="pct">${p.pct}</span></div><div class="mini"><div style="width:${p.pct}%"></div></div><p style="font-size:15px;margin:0 0 6px">${p.d}</p><span class="tag">${p.a}</span><span class="tag">${FORM[p.f]}</span>${k<5?`<p style="font-size:14px;margin-top:6px"><b>Como testar:</b> ${p.p}</p>`:''}</div>`).join('')}</div>
+ <p class="mut" style="font-size:13px">Nota de 0 a 100 de compatibilidade entre o seu mapa de interesses e o perfil típico de quem trabalha na profissão.</p></div>
+
+ <div class="sec"><h2>Seu jeito de trabalhar</h2><div class="card">${MOTOR.EST.split('').map(esc).join('')}</div></div>
+
+ <div class="sec"><h2>Seu ambiente ideal</h2><div class="card"><p><b>Onde você tende a render mais:</b> ${A.ambiente}</p><p><b>Atenção:</b> ${A.cuidado}</p><p>${B.cuidado}</p></div></div>
+
+ <div class="sec"><h2>Profissões que tendem a te frustrar</h2><div class="card"><p class="mut" style="font-size:15px">Não é proibido, mas pede atividades que você mesmo disse que não curte. Se escolher alguma delas, vá de olhos abertos.</p>${pior.map(p=>`<div class="prof"><span>${p.n}<br><span class="mut" style="font-size:13px">${p.a}</span></span><span class="pct" style="color:#c0392b">${p.pct}</span></div>`).join('')}</div></div>
+
+ <div class="sec"><h2>Seu plano de 30 dias</h2><p class="mut">${Object.values(SITUACOES)[sit]||'Seu momento'}. Antes de decidir, teste. Uma semana por passo:</p>
+ <div class="card">${ps.map((x,k)=>`<div class="sem"><b>Semana ${k+1}</b><span>${x}</span></div>`).join('')}</div></div>
+
+ <div class="sec"><h2>Para fechar</h2><div class="card"><p>Nenhum teste escolhe por você, e ainda bem. O que este relatório faz é mostrar onde suas respostas apontam com mais força, para você gastar tempo e dinheiro testando os caminhos certos primeiro.</p><p>Refaça o teste daqui a 6 meses: interesses mudam, e comparar os dois resultados diz muito sobre você.</p></div></div>`;
+ document.getElementById('s-cod').classList.add('hide');document.getElementById('s-rel').classList.remove('hide');scrollTo(0,0);
+}
+</script></body></html>
