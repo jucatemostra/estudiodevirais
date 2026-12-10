@@ -54,3 +54,14 @@ facul:'Estou na faculdade e em dúvida',
 mudar:'Trabalho e quero mudar de área',
 primeiro:'Quero meu primeiro emprego',
 };
+// Tipo de personalidade no trabalho: P (pessoas) / O (estrutura) / L (liderança), alto = 1
+window.PERSONAS = {
+'111':{n:'O Coordenador',e:'🧭',d:'Você gosta de gente, de organização e de estar à frente. Brilha quando precisa juntar pessoas em torno de um plano claro e fazer acontecer no prazo.',onde:'Gestão de equipes, coordenação de projetos, administração, setor público, escolas e hospitais.'},
+'110':{n:'O Apoiador',e:'🫶',d:'Você é a pessoa confiável do time: atencioso, organizado e presente. Prefere fazer bem feito e ajudar os outros a darem certo do que disputar o holofote.',onde:'Atendimento, saúde, RH, educação, secretariado e funções de suporte.'},
+'101':{n:'O Inspirador',e:'🔥',d:'Você contagia as pessoas e gosta de liberdade para criar o próprio caminho. Funciona melhor quando pode liderar ideias novas sem muita burocracia.',onde:'Vendas, marketing, comunicação, empreendedorismo, eventos e criação de conteúdo.'},
+'100':{n:'O Conector',e:'🤝',d:'Você faz amizade fácil, se adapta rápido e gosta de variedade. É ótimo para aproximar pessoas e criar um clima bom, desde que não fique preso a uma rotina rígida.',onde:'Turismo, hotelaria, relacionamento com clientes, comunidades, comunicação.'},
+'011':{n:'O Estrategista',e:'♟️',d:'Você pensa antes de agir, gosta de sistemas bem montados e assume a responsabilidade pelo resultado. Rende muito com foco e autonomia para decidir.',onde:'Finanças, engenharia, tecnologia, análise de dados, direito, gestão de operações.'},
+'010':{n:'O Especialista',e:'🔍',d:'Você é preciso, metódico e prefere dominar a fundo um assunto. É a pessoa que os outros procuram quando precisam de algo feito do jeito certo.',onde:'Contabilidade, laboratório, programação, auditoria, áreas técnicas e de saúde.'},
+'001':{n:'O Pioneiro',e:'🚀',d:'Você é independente, gosta de desafios e de abrir caminhos próprios. Rende mais quando tem liberdade e um objetivo ambicioso pela frente.',onde:'Negócio próprio, projetos autorais, tecnologia, consultoria, trabalho remoto.'},
+'000':{n:'O Criador',e:'🎨',d:'Você trabalha melhor no seu ritmo, com liberdade e espaço para experimentar. Precisa de autonomia para colocar sua marca no que faz.',onde:'Design, audiovisual, escrita, pesquisa, artes, trabalhos por projeto.'}
+};

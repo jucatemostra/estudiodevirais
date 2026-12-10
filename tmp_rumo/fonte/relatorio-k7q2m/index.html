@@ -80,6 +80,8 @@ function montar({s,sit,form}){
  <div class="card"><h3>A combinação ${A.nome} + ${B.nome}</h3><p>Seu perfil junta a vontade de <b>${A.gosto}</b> com o gosto por <b>${B.gosto}</b>. Profissões que unem as duas coisas tendem a te dar energia por muito mais tempo do que as que usam só uma delas.</p>
  <p>Seu terceiro tipo é <b>${C.nome}</b>: ele não é o centro, mas pode ser o seu diferencial dentro da profissão que escolher.</p></div></div>
 
+ <div class="sec"><h2>Seu tipo de personalidade no trabalho</h2>${(()=>{const k=(s.P>=50?'1':'0')+(s.O>=50?'1':'0')+(s.L>=50?'1':'0');const Pp=PERSONAS[k];return `<div class="tipo" style="background:linear-gradient(135deg,#5b3df5,#e0479e)"><span style="opacity:.85;font-size:13px;font-weight:700">SEU TIPO</span><h3>${Pp.e} ${Pp.n}</h3><p>${Pp.d}</p><p style="margin-top:8px"><b>Onde esse tipo costuma se dar bem:</b> ${Pp.onde}</p></div>`})()}</div>
+
  <div class="sec"><h2>Suas 15 profissões mais compatíveis</h2>
  <p class="mut">As áreas que mais aparecem para você: <b>${areasTop.join(', ')}</b>.</p>
  <div class="card">${top.map((p,k)=>`<div class="pr"><div class="hd"><b>${k+1}. ${p.n}</b><span class="pct">${p.pct}</span></div><div class="mini"><div style="width:${p.pct}%"></div></div><p style="font-size:15px;margin:0 0 6px">${p.d}</p><span class="tag">${p.a}</span><span class="tag">${FORM[p.f]}</span>${k<5?`<p style="font-size:14px;margin-top:6px"><b>Como testar:</b> ${p.p}</p>`:''}</div>`).join('')}</div>

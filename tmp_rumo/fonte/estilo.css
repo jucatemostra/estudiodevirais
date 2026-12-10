@@ -45,3 +45,9 @@ input[type=text]{width:100%;padding:15px;border-radius:14px;border:2px solid #e4
 .hide{display:none}
 .spin{width:54px;height:54px;border:5px solid #e4e0fb;border-top-color:var(--roxo);border-radius:50%;animation:g 1s linear infinite;margin:60px auto 20px}
 @keyframes g{to{transform:rotate(360deg)}}
+.mock{background:#fff;border-radius:22px;padding:16px 16px 10px;box-shadow:0 18px 50px #5b3df530;margin:26px 6px 0;border:1px solid #ece9fb}
+.mock-top{margin-bottom:8px}.mock-top span{display:block;font-size:13px;color:var(--mut)}.mock-top b{font-size:20px}
+.mock .barra .nm{width:118px}.mock .prof{padding:9px 0}
+.passo{display:flex;gap:14px;margin:14px 0}.passo i{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--roxo),#e0479e);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.passo p{margin:2px 0 0;font-size:15px}
+.faq{background:#fff;border-radius:14px;padding:14px;margin:10px 0}.faq p{margin:4px 0 0;font-size:15px}
