@@ -5,9 +5,9 @@ D=os.path.dirname(os.path.abspath(__file__)); tmp=tempfile.mkdtemp()
 def dur(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
 # trim each clip shortly after its last word
 segs=[];words=[];off=0
-for v,j in prs:
+for idx,(v,j) in enumerate(prs):
   w=json.load(open(j))['words']; ws=[x for x in w if x['s']>=0]
-  first=max(0,ws[0]['s']-0.25); last=min(dur(v)-0.05,ws[-1]['e']+0.45)
+  first=max(0,ws[0]['s']-0.25); last=min(dur(v)-0.05,ws[-1]['e']+0.45) if idx<len(prs)-1 else dur(v)-0.02
   segs.append((v,first,last))
   for x in ws: words.append([x['w'],x['s']-first+off,x['e']-first+off])
   off+=last-first
