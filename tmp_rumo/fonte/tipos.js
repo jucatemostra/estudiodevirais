@@ -1,0 +1,67 @@
+window.TIPOS = {
+R:{gosto:'botar a mão na massa',nome:'Realizador',cor:'#e8743b',emoji:'🔧',
+ frase:'Você aprende fazendo e gosta de ver o resultado concreto do seu trabalho.',
+ desc:'Pessoas com perfil Realizador são práticas, objetivas e se sentem bem quando usam o corpo, as mãos ou ferramentas para resolver algo real. Teoria demais sem aplicação costuma cansar. Você confia no que pode ver, testar e consertar.',
+ fortes:['Resolve problemas práticos rápido','Habilidade com ferramentas, máquinas ou técnicas','Persistência para terminar o que começou','Calma em situações que exigem ação'],
+ motiva:'Ver algo funcionando por causa de você.',
+ cuidado:'Trabalhos 100% de escritório, reuniões longas e tarefas abstratas sem resultado visível tendem a drenar sua energia.',
+ ambiente:'Oficinas, obras, laboratórios, campo, hospitais, cozinhas, ambientes técnicos.'},
+I:{gosto:'entender e analisar a fundo',nome:'Investigador',cor:'#3b7be8',emoji:'🔬',
+ frase:'Você precisa entender o porquê das coisas antes de aceitar qualquer resposta.',
+ desc:'O perfil Investigador é curioso, analítico e independente. Você gosta de mergulhar em um assunto, juntar informações e chegar a conclusões próprias. Problemas difíceis te atraem mais do que assustam.',
+ fortes:['Raciocínio lógico e analítico','Aprende sozinho(a) com facilidade','Atenção a evidências e dados','Capacidade de resolver problemas complexos'],
+ motiva:'Descobrir algo que ninguém tinha percebido.',
+ cuidado:'Ambientes que cobram decisões rápidas sem dados, muito contato social ou vendas agressivas podem ser frustrantes.',
+ ambiente:'Laboratórios, tecnologia, pesquisa, saúde, áreas de dados e análise.'},
+A:{gosto:'criar e se expressar',nome:'Criativo',cor:'#c23bd4',emoji:'🎨',
+ frase:'Você enxerga possibilidades onde os outros veem o de sempre.',
+ desc:'O perfil Criativo valoriza originalidade, expressão e liberdade. Você gosta de criar, imaginar e deixar sua marca no que faz. Regras rígidas e repetição sem sentido costumam sufocar.',
+ fortes:['Imaginação e ideias originais','Sensibilidade estética','Facilidade para comunicar emoções','Adaptação a projetos novos'],
+ motiva:'Criar algo que tem a sua cara e emociona alguém.',
+ cuidado:'Rotinas muito controladas, hierarquia rígida e tarefas repetitivas tendem a apagar seu brilho.',
+ ambiente:'Agências, estúdios, internet, eventos, moda, design, educação criativa.'},
+S:{gosto:'ajudar e cuidar de pessoas',nome:'Cuidador',cor:'#2fb36d',emoji:'🤝',
+ frase:'Você se realiza quando sente que fez diferença na vida de alguém.',
+ desc:'O perfil Cuidador é empático, paciente e orientado a pessoas. Você percebe como os outros estão, gosta de ensinar, orientar e apoiar. Trabalho sem contato humano tende a parecer vazio.',
+ fortes:['Empatia e escuta','Comunicação clara','Trabalho em equipe','Paciência para ensinar e acompanhar'],
+ motiva:'Ver alguém melhor por causa da sua ajuda.',
+ cuidado:'Trabalhos isolados, muito técnicos ou competitivos demais podem te desgastar. Cuidado também para não esquecer de você.',
+ ambiente:'Saúde, educação, recursos humanos, serviço social, atendimento, terceiro setor.'},
+E:{gosto:'liderar e fazer acontecer',nome:'Líder',cor:'#e8b53b',emoji:'🚀',
+ frase:'Você gosta de fazer acontecer e de ver as coisas crescendo.',
+ desc:'O perfil Líder é ambicioso, persuasivo e movido a metas. Você gosta de influenciar, negociar e assumir riscos quando enxerga uma oportunidade. Ficar parado ou sem desafio te incomoda.',
+ fortes:['Persuasão e comunicação','Iniciativa e coragem para arriscar','Foco em resultado','Facilidade para liderar e negociar'],
+ motiva:'Bater metas, crescer e ser reconhecido(a).',
+ cuidado:'Trabalhos sem autonomia, sem perspectiva de crescimento ou muito detalhistas e solitários podem te frustrar.',
+ ambiente:'Empresas, vendas, negócios próprios, marketing, direito, gestão.'},
+C:{gosto:'organizar e dar ordem às coisas',nome:'Organizador',cor:'#6b7a90',emoji:'📋',
+ frase:'Você transforma bagunça em sistema, e as pessoas confiam em você para isso.',
+ desc:'O perfil Organizador é cuidadoso, confiável e atento a detalhes. Você gosta de clareza, regras bem definidas e de fazer as coisas do jeito certo. Improviso constante e desorganização incomodam.',
+ fortes:['Organização e método','Atenção a detalhes','Responsabilidade com prazos','Precisão com números e documentos'],
+ motiva:'Ter tudo sob controle e bem feito.',
+ cuidado:'Ambientes caóticos, sem processo e com mudanças a todo momento tendem a gerar ansiedade.',
+ ambiente:'Finanças, administração, setor público, contabilidade, logística, dados.'}
+};
+window.ESTILOS = {
+P:{nome:'Pessoas',alto:'Você recarrega no contato com gente. Prefira funções com atendimento, equipe ou público.',baixo:'Você rende mais com foco e menos interrupção. Prefira funções com autonomia e trabalho individual.'},
+O:{nome:'Estrutura',alto:'Você gosta de previsibilidade. Empresas organizadas, horários fixos e metas claras combinam com você.',baixo:'Você precisa de liberdade. Trabalho remoto, por projeto ou negócio próprio tende a combinar mais.'},
+V:{nome:'Ritmo',alto:'Você gosta de variedade e se dá bem com pressão. Ambientes dinâmicos (plantão, agência, vendas, eventos) te mantêm animado(a).',baixo:'Você prefere um ritmo estável e constante. Ambientes calmos e previsíveis te deixam produzir melhor.'},
+L:{nome:'Liderança',alto:'Você tende a assumir a frente. Cargos de coordenação e responsabilidade pelo resultado são um caminho natural.',baixo:'Você prefere ser referência técnica do que chefe. Carreiras de especialista combinam mais que cargos de gestão.'}
+};
+window.SITUACOES = {
+enem:'Vou prestar ENEM / vestibular',
+facul:'Estou na faculdade e em dúvida',
+mudar:'Trabalho e quero mudar de área',
+primeiro:'Quero meu primeiro emprego',
+};
+// Tipo de personalidade no trabalho: P (pessoas) / O (estrutura) / L (liderança), alto = 1
+window.PERSONAS = {
+'111':{n:'O Coordenador',e:'🧭',d:'Você gosta de gente, de organização e de estar à frente. Brilha quando precisa juntar pessoas em torno de um plano claro e fazer acontecer no prazo.',onde:'Gestão de equipes, coordenação de projetos, administração, setor público, escolas e hospitais.'},
+'110':{n:'O Apoiador',e:'🫶',d:'Você é a pessoa confiável do time: atencioso, organizado e presente. Prefere fazer bem feito e ajudar os outros a darem certo do que disputar o holofote.',onde:'Atendimento, saúde, RH, educação, secretariado e funções de suporte.'},
+'101':{n:'O Inspirador',e:'🔥',d:'Você contagia as pessoas e gosta de liberdade para criar o próprio caminho. Funciona melhor quando pode liderar ideias novas sem muita burocracia.',onde:'Vendas, marketing, comunicação, empreendedorismo, eventos e criação de conteúdo.'},
+'100':{n:'O Conector',e:'🤝',d:'Você faz amizade fácil, se adapta rápido e gosta de variedade. É ótimo para aproximar pessoas e criar um clima bom, desde que não fique preso a uma rotina rígida.',onde:'Turismo, hotelaria, relacionamento com clientes, comunidades, comunicação.'},
+'011':{n:'O Estrategista',e:'♟️',d:'Você pensa antes de agir, gosta de sistemas bem montados e assume a responsabilidade pelo resultado. Rende muito com foco e autonomia para decidir.',onde:'Finanças, engenharia, tecnologia, análise de dados, direito, gestão de operações.'},
+'010':{n:'O Especialista',e:'🔍',d:'Você é preciso, metódico e prefere dominar a fundo um assunto. É a pessoa que os outros procuram quando precisam de algo feito do jeito certo.',onde:'Contabilidade, laboratório, programação, auditoria, áreas técnicas e de saúde.'},
+'001':{n:'O Pioneiro',e:'🚀',d:'Você é independente, gosta de desafios e de abrir caminhos próprios. Rende mais quando tem liberdade e um objetivo ambicioso pela frente.',onde:'Negócio próprio, projetos autorais, tecnologia, consultoria, trabalho remoto.'},
+'000':{n:'O Criador',e:'🎨',d:'Você trabalha melhor no seu ritmo, com liberdade e espaço para experimentar. Precisa de autonomia para colocar sua marca no que faz.',onde:'Design, audiovisual, escrita, pesquisa, artes, trabalhos por projeto.'}
+};
