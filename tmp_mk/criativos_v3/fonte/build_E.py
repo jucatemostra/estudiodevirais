@@ -12,6 +12,9 @@ for idx,(v,j) in enumerate(prs):
   for x in ws: words.append([x['w'],x['s']-first+off,x['e']-first+off])
   off+=last-first
 T=off
+CUT=float(os.environ.get('CUT','0'))
+if CUT: T=min(T,CUT)
+words=[w for w in words if w[1]<T]
 chunks=[];c=[]
 for w in words:
   c.append(w)
@@ -25,7 +28,7 @@ ass=['[Script Info]','PlayResX: 1080','PlayResY: 1920','','[V4+ Styles]',
 'Style: End,Inter Black,62,&H00FFFFFF,&H00FFFFFF,&H004F58C0,&H004F58C0,0,0,0,0,100,100,0,0,3,26,0,2,90,90,200,1',
 '','[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
 HL='&H00F07AD6&'  # rosa (BGR)
-endA=T-3.6
+endA=float(os.environ.get('ENDA',T-3.6))
 for i,c in enumerate(chunks):
   a=c[0][1]; b=chunks[i+1][0][1] if i+1<len(chunks) else T
   if a>=endA: break
