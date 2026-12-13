@@ -1,8 +1,1 @@
-{"work":"/home/user/ads/pavo/w_f1","clip":"/home/user/ads/pavo/clips/f1.mp4","out":"/home/user/ads/pavo/plano_posse_F.mp4",
-"texto":"Você estuda pra concurso e sente que não sai do lugar? Não é falta de esforço, é falta de plano. O Plano Posse monta seu cronograma e ajusta sozinho. Faz o diagnóstico grátis.",
-"fix":{"posse,":"Posse"},
-"tag":"Apresentadora criada com IA",
-"card_png":"/home/user/ads/pavo/card.png","end_card":3.2,
-"broll":[{"file":"/home/user/posse/anuncios/plano_posse_A.mp4","src_start":10.6,"s":6.5,"e":8.5},
-         {"file":"/home/user/posse/anuncios/plano_posse_A.mp4","src_start":15.2,"s":8.5,"e":10.35}],
-"no_cap":[[6.45,10.35]]}
+{"work": "/home/user/ads/pavo/w_f1", "clip": "/home/user/ads/pavo/clips/f1.mp4", "out": "/home/user/ads/pavo/plano_posse_F.mp4", "texto": "Você estuda pra concurso e sente que não sai do lugar? Não é falta de esforço, é falta de plano. O Plano Posse monta seu cronograma e ajusta sozinho. Faz o diagnóstico grátis.", "fix": {"posse,": "Posse"}, "card_png": "/home/user/ads/pavo/card.png", "end_card": 3.2, "broll": [{"file": "/home/user/posse/anuncios/plano_posse_A.mp4", "src_start": 10.6, "s": 6.5, "e": 8.5}, {"file": "/home/user/posse/anuncios/plano_posse_A.mp4", "src_start": 15.2, "s": 8.5, "e": 10.35}], "no_cap": [[6.45, 10.35]]}
