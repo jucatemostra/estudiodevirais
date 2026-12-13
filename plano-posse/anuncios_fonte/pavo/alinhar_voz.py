@@ -26,7 +26,8 @@ pairs = [(i + k, j + k) for i, j, n in sm.get_matching_blocks() for k in range(n
 # âncoras a cada N palavras casadas, sempre incluindo pausas de frase
 anchors = []
 for idx, (i, j) in enumerate(pairs):
-    if idx % N == 0 or orig[i]['w'][-1:] in '.?!,' or (idx > 0 and orig[i]['s'] - orig[pairs[idx - 1][0]]['e'] > 0.25):
+    prev_end = idx > 0 and orig[pairs[idx - 1][0]]['w'][-1:] in '.?!'
+    if idx == 0 or prev_end or (N > 0 and (idx % N == 0 or orig[i]['w'][-1:] in '.?!,' or orig[i]['s'] - orig[pairs[idx - 1][0]]['e'] > 0.25)):
         anchors.append((i, j))
 print(len(pairs), 'palavras casadas de', len(a), '/', len(b), '->', len(anchors), 'blocos')
 sr = 44100
