@@ -17,6 +17,9 @@ def load(p):
 m = WhisperModel('small', device='cpu', compute_type='int8')
 segs, _ = m.transcribe(load(nova), language='pt', word_timestamps=True, initial_prompt=' '.join(w['w'] for w in orig))
 new = [{'w': w.word.strip(), 's': w.start, 'e': w.end} for s in segs for w in s.words]
+if len(new) < 0.6 * len(orig):
+    segs, _ = m.transcribe(load(nova), language='pt', word_timestamps=True)
+    new = [{'w': w.word.strip(), 's': w.start, 'e': w.end} for s in segs for w in s.words]
 a = [norm(w['w']) for w in orig]; b = [norm(w['w']) for w in new]
 print('orig:', ' '.join(a)); print('nova:', ' '.join(b))
 # casa palavras iguais em ordem (LCS simples)
