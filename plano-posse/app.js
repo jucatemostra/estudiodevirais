@@ -3,14 +3,17 @@
 'use strict';
 
 /* ---------- dados ---------- */
-const SUBJ = window.CONTENT;
-const S = {}; SUBJ.forEach(s => S[s.id] = s);
-const SIGLA = { port: 'PT', rlm: 'RL', info: 'IN', const: 'DC', adm: 'DA' };
+const ALL = window.CONTENT;
+const S = {}; ALL.forEach(s => S[s.id] = s);
+let SUBJ = ALL.filter(s => !s.trilha);
+function setSubj(conc) { SUBJ = ALL.filter(s => !s.trilha || (conc && s.trilha.includes(conc))); }
+const SIGLA = { port: 'PT', rlm: 'RL', info: 'IN', const: 'DC', adm: 'DA', etica: 'ET', l8112: '8112', penal: 'DP', procpenal: 'PP', seguridade: 'SS' };
 const CONCURSOS = {
-  tribunais: { nome: 'Tribunais (TJ, TRT, TRE)', desc: 'Técnico Judiciário · área administrativa', w: { port: 1.3, rlm: 0.8, info: 0.8, const: 1.1, adm: 1.1 } },
-  inss: { nome: 'INSS', desc: 'Técnico do Seguro Social', w: { port: 1.2, rlm: 1.0, info: 1.1, const: 0.9, adm: 1.0 } },
-  prefeitura: { nome: 'Prefeituras e Câmaras', desc: 'Assistente / Agente administrativo', w: { port: 1.3, rlm: 1.1, info: 1.0, const: 0.8, adm: 0.9 } },
-  geral: { nome: 'Ainda não escolhi', desc: 'Base comum de nível médio', w: { port: 1, rlm: 1, info: 1, const: 1, adm: 1 } }
+  tribunais: { nome: 'Tribunais (TJ, TRT, TRE)', desc: 'Técnico Judiciário · inclui Lei 8.112 e Ética', w: { port: 1.3, rlm: 0.8, info: 0.8, const: 1.1, adm: 1.1, l8112: 1.0, etica: 0.6 } },
+  inss: { nome: 'INSS', desc: 'Técnico do Seguro Social · inclui Seguridade, Lei 8.112 e Ética', w: { port: 1.1, rlm: 0.9, info: 1.0, const: 0.8, adm: 0.8, seguridade: 1.3, l8112: 0.8, etica: 0.7 } },
+  policial: { nome: 'Carreiras policiais', desc: 'Agente, escrivão e similares · inclui Penal, Processo Penal e Ética', w: { port: 1.2, rlm: 0.9, info: 0.9, const: 1.0, adm: 0.7, penal: 1.2, procpenal: 1.1, etica: 0.5 } },
+  prefeitura: { nome: 'Prefeituras e Câmaras', desc: 'Assistente / Agente administrativo · inclui Ética', w: { port: 1.3, rlm: 1.1, info: 1.0, const: 0.8, adm: 0.9, etica: 0.6 } },
+  geral: { nome: 'Ainda não escolhi', desc: 'Base comum de nível médio + Ética', w: { port: 1, rlm: 1, info: 1, const: 1, adm: 1, etica: 0.6 } }
 };
 const NIVEL_F = { 1: 1.35, 2: 1.0, 3: 0.7 };
 const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -19,7 +22,7 @@ const NEW_PER_DAY = 20;
 
 // índice de questões e cards
 const Q = {}, C = {};
-SUBJ.forEach(s => s.topicos.forEach((t, ti) => {
+ALL.forEach(s => s.topicos.forEach((t, ti) => {
   t.questoes.forEach((q, i) => { Q[`${s.id}.${t.id}.${i}`] = Object.assign({ s: s.id, t: t.id, ti }, q); });
   t.cards.forEach((c, i) => { C[`${s.id}.${t.id}.${i}`] = Object.assign({ s: s.id, t: t.id }, c); });
 }));
@@ -40,7 +43,7 @@ const r5 = n => Math.max(5, Math.round(n / 5) * 5);
 /* ---------- estado ---------- */
 const KEY = 'plano_posse_v1';
 let st = load();
-function blank() { return { profile: null, week: null, ptr: {}, qlog: {}, cards: {}, newDay: { d: '', n: 0 }, days: {}, cardsTotal: 0 }; }
+function blank() { return { acesso: null, profile: null, week: null, ptr: {}, qlog: {}, cards: {}, newDay: { d: '', n: 0 }, days: {}, cardsTotal: 0 }; }
 function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return blank(); } }
 function save() { localStorage.setItem(KEY, JSON.stringify(st)); }
 function dayLog(d = today()) { return st.days[d] || (st.days[d] = { min: 0, q: 0, ok: 0, c: 0 }); }
@@ -67,7 +70,7 @@ function weights() {
       const w = Math.min(1, ss.n / 20);
       f = nf * (1 - w) + pf * w;
     }
-    out[s.id] = base[s.id] * f;
+    out[s.id] = (base[s.id] || 0.8) * f;
   });
   return out;
 }
@@ -147,6 +150,7 @@ function dueCards(filter) {
   const td = today(); const due = [], fresh = [];
   for (const id in C) {
     if (filter && C[id].s !== filter) continue;
+    if (!S[C[id].s] || !SUBJ.includes(S[C[id].s])) continue;
     const c = st.cards[id];
     if (!c) fresh.push(id); else if (c.due <= td) due.push(id);
   }
@@ -206,11 +210,42 @@ const BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 function subIcon(s) { return `<span class="ic" style="background:${S[s].cor}">${SIGLA[s]}</span>`; }
 function pct(x) { return x == null ? '—' : Math.round(x * 100) + '%'; }
 
+/* ---------- acesso (comprador Kiwify) ---------- */
+const BUY_URL = ''; // link do checkout da Kiwify (preencher quando existir)
+const GATE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname);
+function needGate() { return GATE && !(st.acesso && st.acesso.ok); }
+function revalidate() {
+  if (!GATE || !st.acesso || Date.now() - (st.acesso.check || 0) < 3 * 864e5) return;
+  fetch('/api/acesso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: st.acesso.email, token: st.acesso.token }) })
+    .then(r => r.json()).then(d => { if (d.ok) { st.acesso.check = Date.now(); save(); } else if (d.erro) { st.acesso = null; save(); render(); } }).catch(() => {});
+}
+function renderGate() {
+  $('#nav').classList.add('hidden');
+  app.innerHTML = `<div class="ob"><div style="margin-top:8vh"><div class="landing-ic">P</div>
+    <h1>Entre no Plano Posse</h1><p class="muted" style="margin:10px 0 22px">Use o mesmo e-mail da sua compra na Kiwify.</p>
+    <form id="gf"><input type="email" id="ge" placeholder="seu@email.com" autocomplete="email" required style="font-size:16px">
+    <button class="btn full" id="gb" style="margin-top:12px">Entrar</button></form>
+    <p class="small" id="gm" style="margin-top:14px;color:var(--bad)"></p>
+    ${BUY_URL ? `<p class="muted small" style="margin-top:20px">Ainda não tem acesso? <a href="${BUY_URL}" style="color:var(--acc)">Garanta o seu aqui</a>.</p>` : ''}
+    <p class="tiny" style="margin-top:26px">Seu progresso fica salvo neste aparelho. Em outro aparelho, entre com o mesmo e-mail e use Ajustes > Backup para levar o progresso.</p></div></div>`;
+  $('#gf').onsubmit = e => {
+    e.preventDefault();
+    const email = $('#ge').value.trim().toLowerCase(); const b = $('#gb'); b.disabled = true; b.textContent = 'Conferindo...';
+    fetch('/api/acesso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) })
+      .then(r => r.json()).then(d => {
+        if (d.ok) { st.acesso = { ok: true, email, token: d.token, check: Date.now() }; save(); render(); toast('Acesso liberado. Bons estudos!'); }
+        else { $('#gm').textContent = 'Não encontramos uma compra aprovada com este e-mail. Confira se é o mesmo e-mail usado na Kiwify. Se você acabou de comprar, aguarde 1 minuto e tente de novo.'; b.disabled = false; b.textContent = 'Entrar'; }
+      }).catch(() => { $('#gm').textContent = 'Sem conexão. Tente de novo em instantes.'; b.disabled = false; b.textContent = 'Entrar'; });
+  };
+}
+
 /* ---------- roteador ---------- */
 let route = { name: 'hoje', arg: null };
 function go(name, arg) { route = { name, arg }; window.scrollTo(0, 0); render(); }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.go));
 function render() {
+  if (needGate()) return renderGate();
+  setSubj(st.profile ? st.profile.concurso : (ob && ob.concurso));
   if (!st.profile) { $('#nav').classList.add('hidden'); return renderOnboarding(); }
   $('#nav').classList.remove('hidden');
   const tab = { hoje: 'hoje', bloco: 'hoje', semana: 'semana', estudar: 'estudar', materia: 'estudar', topico: 'estudar', quiz: 'estudar', cards: 'cards', revisao: 'cards', painel: 'painel', ajustes: 'painel' }[route.name];
@@ -260,11 +295,13 @@ function renderOnboarding() {
       <p class="muted small">${ob.dias.length} dias × ${fmtMin(ob.horas * 60)} = <b>${fmtMin(Math.round(ob.dias.length * ob.horas * 60))} por semana</b></p>`;
   }
   if (s === 4) {
+    SUBJ.forEach(m => { if (!ob.nivel[m.id]) ob.nivel[m.id] = 2; });
     body = `<h1>Como você está em cada matéria?</h1><p class="muted">Matérias fracas ganham mais tempo. Depois o app ajusta sozinho pelos seus acertos.</p>
       <div style="margin:14px 0">${SUBJ.map(m => `<div class="lvl"><div class="row">${subIcon(m.id)}<b class="small">${m.nome}</b></div>
       <div class="seg" data-s="${m.id}">${[[1, 'Fraco'], [2, 'Médio'], [3, 'Forte']].map(([v, l]) => `<button class="${ob.nivel[m.id] === v ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('')}</div>`;
   }
   if (s === 5) {
+    SUBJ.forEach(m => { if (!ob.nivel[m.id]) ob.nivel[m.id] = 2; });
     st.profile = { concurso: ob.concurso, prova: ob.semData ? null : ob.prova, horas: ob.horas, dias: ob.dias.slice().sort(), nivel: ob.nivel, criado: today() };
     const wt = weights(); const sum = Object.values(wt).reduce((a, b) => a + b, 0);
     const wk = Math.round(ob.dias.length * ob.horas * 60);
@@ -352,7 +389,7 @@ function vBloco({ d, i }) {
   const b = st.week.plan[d] && st.week.plan[d][i]; if (!b) return go('hoje');
   if (b.tipo === 'rev') return go('revisao', { bloco: { d, i } });
   const t = topicOf(b.s, b.t);
-  const ids = Object.keys(Q).filter(k => k.startsWith(`${b.s}.${b.t}.`));
+  const ids = pickQs(Object.keys(Q).filter(k => k.startsWith(`${b.s}.${b.t}.`)), 10);
   let extra = [];
   if (b.tipo === 'questoes') extra = errosIds(b.s).filter(k => !ids.includes(k)).slice(0, 5);
   app.innerHTML = `<button class="back" id="bk">${BACK} Hoje</button>
@@ -399,17 +436,20 @@ function vMateria(s) {
   const m = S[s];
   app.innerHTML = `<button class="back" id="bk">${BACK} Matérias</button><div class="row">${subIcon(s)}<h1 style="font-size:22px">${m.nome}</h1></div>
     <div class="subs" style="margin-top:16px">${m.topicos.map(t => { const ts = topicStats(s, t.id); return `<button class="sub" data-t="${t.id}"><div class="grow"><b>${t.nome}</b><div class="muted small">${t.questoes.length} questões · ${t.cards.length} flashcards${ts.n ? ` · acerto ${pct(ts.acc)}` : ''}</div></div><span class="muted">›</span></button>`; }).join('')}</div>
-    <button class="btn ghost full" id="all" style="margin-top:14px">Treinar todas as questões de ${m.nome}</button>`;
+    <button class="btn ghost full" id="all" style="margin-top:14px">Treino misto de ${m.nome} (20 questões)</button>`;
   $('#bk').onclick = () => go('estudar');
-  $('#all').onclick = () => startQuiz(Object.keys(Q).filter(k => k.startsWith(s + '.')), { title: m.nome, shuffle: true });
+  $('#all').onclick = () => startQuiz(pickQs(Object.keys(Q).filter(k => k.startsWith(s + '.')), 20), { title: m.nome });
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go('topico', { s, t: b.dataset.t }));
 }
 function vTopico({ s, t }) {
   const tp = topicOf(s, t);
-  const ids = Object.keys(Q).filter(k => k.startsWith(`${s}.${t}.`));
+  const all = Object.keys(Q).filter(k => k.startsWith(`${s}.${t}.`));
+  const ids = pickQs(all, 10);
+  const novas = all.filter(k => !st.qlog[k]).length;
   app.innerHTML = `<button class="back" id="bk">${BACK} ${S[s].nome}</button><h1 style="font-size:22px;margin-bottom:14px">${tp.nome}</h1>
     <div class="card">${renderResumo(tp.resumo)}</div>
-    <div class="row"><button class="btn grow" id="qz">Resolver ${ids.length} questões</button><button class="btn ghost grow" id="fc">Flashcards (${tp.cards.length})</button></div>`;
+    <div class="row"><button class="btn grow" id="qz">Resolver 10 questões</button><button class="btn ghost grow" id="fc">Flashcards (${tp.cards.length})</button></div>
+    <p class="tiny" style="margin-top:8px">${all.length} questões neste tópico · ${novas} ainda não respondidas. O app mostra primeiro as que você nunca viu e as que errou.</p>`;
   $('#bk').onclick = () => go('materia', s);
   $('#qz').onclick = () => startQuiz(ids, { title: tp.nome });
   $('#fc').onclick = () => go('revisao', { topico: { s, t } });
@@ -422,9 +462,14 @@ function startQuiz(ids, opt = {}) {
   quiz = { ids: opt.shuffle ? shuffle(ids) : ids, i: 0, ans: {}, title: opt.title || 'Questões', simulado: !!opt.simulado, bloco: opt.bloco || null, t0: Date.now(), finished: false };
   go('quiz');
 }
+// prioriza: nunca vistas > erradas na última vez > vistas há mais tempo
+function pickQs(ids, n) {
+  const score = id => { const r = st.qlog[id]; if (!r) return 0; if (r.last === false) return 1; return 2 + (r.n || 0); };
+  return shuffle(ids).sort((a, b) => score(a) - score(b)).slice(0, n);
+}
 function startSimulado() {
   const wt = st.profile ? weights() : {};
-  const pool = []; SUBJ.forEach(m => { const ids = shuffle(Object.keys(Q).filter(k => k.startsWith(m.id + '.'))); pool.push({ s: m.id, ids, w: wt[m.id] || 1 }); });
+  const pool = []; SUBJ.forEach(m => { const ids = shuffle(Object.keys(Q).filter(k => k.startsWith(m.id + '.'))); pool.push({ s: m.id, ids: pickQs(ids, ids.length), w: wt[m.id] || 1 }); });
   const out = []; const tot = pool.reduce((a, p) => a + p.w, 0);
   pool.forEach(p => { const n = Math.max(1, Math.round(10 * p.w / tot)); out.push(...p.ids.slice(0, n)); });
   startQuiz(shuffle(out).slice(0, 10), { title: 'Simulado', simulado: true });
@@ -580,8 +625,9 @@ function vAjustes() {
   $('#ex').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(st)], { type: 'application/json' })); a.download = `plano-posse-backup-${today()}.json`; a.click(); };
   $('#im').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d.profile) throw 0; st = Object.assign(blank(), d); save(); toast('Progresso importado.'); go('hoje'); } catch (er) { toast('Arquivo inválido.'); } }); };
   let armed = false;
-  $('#rs').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Toque de novo para confirmar'; return; } localStorage.removeItem(KEY); st = blank(); ob = null; render(); };
+  $('#rs').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Toque de novo para confirmar'; return; } const ac = st.acesso; localStorage.removeItem(KEY); st = blank(); st.acesso = ac; save(); ob = null; render(); };
 }
 
 render();
+revalidate();
 })();

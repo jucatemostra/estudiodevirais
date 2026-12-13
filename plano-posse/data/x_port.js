@@ -1,0 +1,102 @@
+X('port', 'crase', [
+  ['ce', 'Em "Os documentos foram entregues às autoridades competentes", o acento grave é obrigatório.', true, 'Certo. Quem entrega, entrega algo A alguém, e "autoridades" admite o artigo "as": a + as = às.'],
+  ['ce', 'Em "Ele se referiu àquele processo", o acento grave está correto.', true, 'Certo. Referir-se pede "a", que se funde com o "a" inicial do pronome "aquele": àquele.'],
+  ['ce', 'Na frase "O curso vai de segunda a sexta", deveria haver acento grave antes de "sexta".', false, 'Errado. Em "de... a..." sem artigo no primeiro termo, não há crase. Haveria em "da segunda à sexta".'],
+  ['ce', 'Em "Vendemos à prazo", o acento grave está correto, por se tratar de locução adverbial.', false, 'Errado. "Prazo" é palavra masculina; não há crase antes de masculino: "a prazo".'],
+  ['ce', 'Em "Fizemos um pedido à empresa responsável", o acento grave é obrigatório.', true, 'Certo. Fazer pedido A alguém + artigo "a" de "empresa". Troque: "ao órgão responsável".'],
+  ['ce', 'Em "O candidato chegou à uma conclusão rápida", o acento grave está correto.', false, 'Errado. Antes do artigo indefinido "uma" não há crase. A exceção é a indicação de horas ("à uma hora").'],
+  ['me', 'Assinale a frase em que o acento grave foi empregado INCORRETAMENTE.', ['Chegamos à cidade ao meio-dia.', 'A reunião começou às 9h.', 'Ela saiu à francesa.', 'Ele estava disposto à colaborar.', 'Obedeça às normas do edital.'], 3, 'Correta a D: não há crase antes de verbo ("disposto a colaborar"). As demais estão corretas: regência + artigo (A, E), hora (B) e "à moda francesa" implícita (C).'],
+  ['me', 'Em qual alternativa o "a" destacado NÃO deve receber acento grave?', ['Entregou o prêmio A vencedora.', 'Fomos A festa ontem.', 'Começou A chover forte.', 'Dirigiu-se A secretaria.', 'Chegou A noite.'], 2, 'Correta a C: antes de verbo ("chover") nunca há crase. Nas demais há preposição + artigo feminino ou locução feminina.'],
+  ['me', '"Vou ___ Bahia e depois ___ Roma." Completam corretamente as lacunas:', ['a / a', 'à / à', 'à / a', 'a / à', 'há / a'], 2, 'Correta a C: "volto DA Bahia" (com artigo) → à Bahia; "volto DE Roma" (sem artigo) → a Roma.'],
+  ['me', 'Assinale a frase com crase FACULTATIVA.', ['Ele foi até à porta.', 'Ele foi à reunião.', 'Ele chegou às 8h.', 'Ele foi à Bahia.', 'Ele agiu às escondidas.'], 0, 'Correta a A: depois de "até" a crase é facultativa (até a porta / até à porta). Nas demais, ela é obrigatória.'],
+  ['me', 'Está correto o emprego do sinal indicativo de crase em:', ['Refiro-me à Vossa Excelência.', 'Fiz menção à ela.', 'Estou à disposição da banca.', 'Andou à pé até o fórum.', 'Ficou face à face com o réu.'], 2, 'Correta a C: "à disposição" é locução feminina. A e B: não há crase antes de pronome de tratamento e pessoal. D: "pé" é masculino. E: palavras repetidas.'],
+  ['ce', 'Em "Assisti à audiência pública", o acento grave é obrigatório, pois o verbo "assistir", no sentido de ver, exige a preposição "a".', true, 'Certo. Assistir (ver) + a + a audiência = à audiência.'],
+  ['ce', 'Em "Ele voltou a terra natal", deveria haver crase, porque "terra" está especificada.', true, 'Certo. "Terra" com especificação ("natal") admite artigo, logo: "voltou à terra natal".'],
+  ['me', 'Assinale a alternativa que completa corretamente: "Encaminhei o ofício ___ diretora e ___ todos os setores."', ['à / a', 'a / à', 'à / à', 'a / a', 'há / a'], 0, 'Correta a A: "à diretora" (encaminhar A + artigo "a"); "a todos" (antes de pronome indefinido masculino plural não há crase).'],
+  ['ce', 'Em "Daqui a pouco começa a prova", não há crase, pois "pouco" não é palavra feminina.', true, 'Certo. A expressão é "daqui a pouco", sem crase.'],
+  ['ce', 'Em "Fique atento às mudanças do edital", o acento grave está correto.', true, 'Certo. Atento A + as mudanças = às mudanças.'],
+  ['me', 'Em "Ele se dedicou ___ estudar e ___ leitura", completam as lacunas:', ['a / à', 'à / à', 'à / a', 'a / a', 'há / à'], 0, 'Correta a A: antes do verbo "estudar" não há crase; "dedicou-se à leitura" tem preposição + artigo.'],
+  ['ce', 'Em "Ela se referia às pessoas do setor", o acento grave está correto.', true, 'Certo. Referir-se A + as pessoas = às pessoas. Compare com "referia-se a pessoas" (sem artigo, sem crase).']
+]);
+
+X('port', 'concordancia', [
+  ['ce', 'Em "Houveram vários problemas na aplicação da prova", a concordância está correta.', false, 'Errado. Haver no sentido de existir/ocorrer é impessoal: "Houve vários problemas".'],
+  ['ce', 'Em "Faltam dois dias para a prova", o verbo está corretamente no plural.', true, 'Certo. "Faltar" é pessoal e concorda com o sujeito "dois dias".'],
+  ['ce', 'Em "Consertam-se celulares", o verbo está corretamente no plural.', true, 'Certo. Voz passiva sintética: celulares são consertados.'],
+  ['ce', 'Em "Obedece-se às normas", o verbo deveria estar no plural.', false, 'Errado. "Obedecer" é transitivo indireto; o "se" é índice de indeterminação e o verbo fica no singular.'],
+  ['ce', 'Em "Mais de um candidato faltou à prova", a concordância está correta.', true, 'Certo. Com "mais de um", o verbo em regra fica no singular.'],
+  ['ce', 'Em "Bastam duas assinaturas para validar o documento", a concordância está correta.', true, 'Certo. "Bastar" é pessoal e concorda com "duas assinaturas".'],
+  ['ce', 'Em "Segue anexa a planilha solicitada", a concordância nominal está correta.', true, 'Certo. "Anexa" concorda com "planilha".'],
+  ['ce', 'Em "Ela mesmo resolveu o problema", a concordância está correta.', false, 'Errado. "Mesmo", com valor de próprio, concorda: "Ela mesma resolveu".'],
+  ['me', 'Assinale a frase correta quanto à concordância.', ['Fazem meses que não o vejo.', 'Devem existir outras soluções.', 'Haviam candidatos atrasados.', 'Conserta-se relógios.', 'Aluga-se casas.'], 1, 'Correta a B: "existir" é pessoal e o auxiliar concorda com "outras soluções". A: "Faz". C: "Havia". D: "Consertam-se". E: "Alugam-se".'],
+  ['me', 'Em qual frase o verbo deveria estar no SINGULAR?', ['Existem muitas dúvidas.', 'Ocorreram falhas no sistema.', 'Haverão mudanças no edital.', 'Faltaram três candidatos.', 'Bastaram duas tentativas.'], 2, 'Correta a C: "Haverá mudanças" (haver = existir, impessoal). Nas demais, os verbos são pessoais e concordam com o sujeito plural.'],
+  ['me', 'Assinale a frase em que "meio" está empregado corretamente.', ['Comi meio pizza.', 'Ela ficou meia confusa.', 'Já é meio-dia e meio.', 'Ela estava meio nervosa.', 'Bebeu meio garrafa.'], 3, 'Correta a D: "meio" advérbio (= um pouco) é invariável. A e E: "meia" (adjetivo). B: "meio". C: "meio-dia e meia" (meia hora).'],
+  ['me', 'Está de acordo com a norma-padrão:', ['É proibida entrada de animais.', 'É necessário paciência.', 'É proibido a entrada de animais.', 'Seguem anexo os documentos.', 'Ela estava meia cansada.'], 1, 'Correta a B: sem determinante, "necessário" fica invariável. A: "É proibido entrada" ou "É proibida a entrada". C: com o artigo "a", deve concordar: "É proibida a entrada". D: "anexos". E: "meio".'],
+  ['ce', 'Em "Os servidores estão quites com a Fazenda", a concordância nominal está correta.', true, 'Certo. "Quite" concorda com o nome: quites.'],
+  ['ce', 'Em "Havia menas pessoas no auditório", há erro de concordância.', true, 'Certo. "Menos" é invariável; a forma "menas" não existe na norma-padrão.'],
+  ['ce', 'Em "Tratam-se de questões difíceis", a concordância está correta.', false, 'Errado. "Tratar de" é transitivo indireto: "Trata-se de questões difíceis".'],
+  ['me', 'Assinale a alternativa em que a concordância verbal está correta.', ['A maioria dos candidatos chegou cedo.', 'Precisam-se de técnicos.', 'Houveram reclamações.', 'Faziam dez anos que ele trabalhava ali.', 'Deve haverem vagas.'], 0, 'Correta a A: com "a maioria de + plural", o verbo pode ficar no singular (concordando com "maioria") ou no plural. As demais trazem erros clássicos.'],
+  ['ce', 'Na frase "Vão fazer dois anos que estudo", a concordância está correta.', false, 'Errado. "Fazer" indicando tempo é impessoal e o auxiliar também fica no singular: "Vai fazer dois anos".'],
+  ['ce', 'Em "Elas disseram: muito obrigadas", a concordância está correta.', true, 'Certo. "Obrigado" concorda com quem agradece; mulheres dizem "obrigada(s)".']
+]);
+
+X('port', 'regencia', [
+  ['ce', 'Em "Aspiro a uma vaga no tribunal", a regência está correta.', true, 'Certo. Aspirar, no sentido de desejar, pede a preposição "a".'],
+  ['ce', 'Em "O médico assistiu ao paciente durante a madrugada", a regência segue a norma-padrão.', false, 'Errado. No sentido de ajudar/prestar assistência, "assistir" é transitivo direto: "assistiu o paciente".'],
+  ['ce', 'Em "Prefiro mais estudar do que dormir", a regência está correta.', false, 'Errado. A forma padrão é "Prefiro estudar a dormir", sem "mais" e sem "do que".'],
+  ['ce', 'Em "Os servidores devem obedecer ao regimento interno", a regência está correta.', true, 'Certo. Obedecer pede a preposição "a".'],
+  ['ce', 'Em "Paguei o técnico pelo serviço", a regência segue a norma-padrão tradicional.', false, 'Errado. Pagar: a pessoa é objeto indireto ("paguei AO técnico"); a coisa é objeto direto ("paguei o serviço").'],
+  ['ce', 'Em "Lembrou-se de que o prazo vencia hoje", a regência está correta.', true, 'Certo. Na forma pronominal, "lembrar-se" pede a preposição "de".'],
+  ['ce', 'Em "Ela namora com o vizinho", a regência segue a norma-padrão.', false, 'Errado. Na norma-padrão, "namorar" é transitivo direto: "namora o vizinho".'],
+  ['me', 'Assinale a frase de acordo com a norma-padrão.', ['Visamos o bem-estar da população.', 'Chegamos no fórum às 8h.', 'Os servidores aspiram à promoção.', 'Ele implicou em mudanças.', 'Prefiro café do que chá.'], 2, 'Correta a C: aspirar (desejar) + a + a promoção = à promoção. A: tradicionalmente "visamos ao bem-estar". B: "chegamos ao fórum". D: "implicou mudanças". E: "café a chá".'],
+  ['me', 'Em qual frase o verbo está empregado com a regência da norma-padrão?', ['Esqueci do seu nome.', 'Ele se esqueceu do compromisso.', 'Assisti o jogo pela TV.', 'Obedeça o sinal.', 'Ela namora com João.'], 1, 'Correta a B: na forma pronominal, "esquecer-se" pede "de". A: "Esqueci seu nome" ou "Esqueci-me do seu nome". C: "assisti ao jogo". D: "obedeça ao sinal". E: "namora João".'],
+  ['me', '"Esta é a lei ___ me referi." Completa a lacuna:', ['que', 'a que', 'de que', 'em que', 'com que'], 1, 'Correta a B: quem se refere, refere-se A algo, e a preposição vem antes do relativo: "a que me referi" (ou "à qual").'],
+  ['me', '"O cargo ___ aspiro exige nível médio." Completa corretamente:', ['que', 'o qual', 'a que', 'de que', 'em que'], 2, 'Correta a C: aspirar (desejar) pede "a" → "a que aspiro" (ou "ao qual").'],
+  ['ce', 'Em "Informei-o de que a prova foi adiada", a regência do verbo "informar" está correta.', true, 'Certo. Informar alguém DE algo (ou informar algo A alguém).'],
+  ['ce', 'Em "Simpatizo-me com o candidato", a regência está correta.', false, 'Errado. "Simpatizar" não é pronominal: "Simpatizo com o candidato".'],
+  ['me', 'Assinale a frase em que há ERRO de regência.', ['Ele procedeu à leitura da ata.', 'O auditor visou o documento.', 'Os alunos assistiram a palestra.', 'Ela perdoou a dívida ao amigo.', 'A decisão implica riscos.'], 2, 'Correta a C (há erro): assistir, no sentido de ver, pede "a": "assistiram à palestra". As demais seguem a norma-padrão: proceder (realizar) pede "a"; visar (dar visto) é direto; perdoar: coisa = objeto direto, pessoa = indireto; implicar (acarretar) é direto.'],
+  ['ce', 'Em "O auditor visou o cheque antes do pagamento", a regência está correta.', true, 'Certo. No sentido de dar visto, "visar" é transitivo direto.'],
+  ['ce', 'Em "Os candidatos foram ao local da prova", a regência de "ir" segue a norma-padrão.', true, 'Certo. Ir pede a preposição "a" (e não "em").'],
+  ['me', '"Os direitos ___ o servidor faz jus estão na lei." Completa a lacuna:', ['que', 'de que', 'a que', 'em que', 'cujos'], 2, 'Correta a C: fazer jus A algo → "a que o servidor faz jus".'],
+  ['ce', 'Em "Ele residia na Rua das Flores", a regência de "residir" está de acordo com a norma-padrão.', true, 'Certo. Residir, morar e situar-se pedem a preposição "em".']
+]);
+
+X('port', 'pontuacao', [
+  ['ce', 'Em "O diretor do departamento, assinou o contrato", a vírgula está correta.', false, 'Errado. A vírgula separa o sujeito ("O diretor do departamento") do verbo, o que a norma-padrão não admite.'],
+  ['ce', 'Em "Senhores candidatos, a prova começará em instantes", a vírgula isola um vocativo.', true, 'Certo. "Senhores candidatos" é vocativo e deve ser isolado por vírgula.'],
+  ['ce', 'Em "Machado de Assis, autor de Dom Casmurro, nasceu no Rio de Janeiro", as vírgulas isolam um aposto explicativo.', true, 'Certo. "autor de Dom Casmurro" explica o termo anterior.'],
+  ['ce', 'No período "Os candidatos que faltaram foram eliminados", deve-se usar vírgula antes de "que".', false, 'Errado. A oração é restritiva (só os que faltaram); com vírgulas viraria explicativa e mudaria o sentido.'],
+  ['ce', 'Em "Ele estudou muito; no entanto, não foi aprovado", a pontuação está correta.', true, 'Certo. O ponto e vírgula separa as orações coordenadas e a vírgula isola o conectivo "no entanto".'],
+  ['ce', 'Em "Comprei: arroz, feijão e café", os dois-pontos estão adequados por introduzirem uma enumeração.', false, 'Errado. Os dois-pontos não devem separar o verbo de seu complemento. Seria adequado: "Comprei três itens: arroz, feijão e café".'],
+  ['ce', 'Em "Ontem à noite, o sistema ficou fora do ar", a vírgula é facultativa por se tratar de adjunto adverbial curto deslocado.', true, 'Certo. Adjunto adverbial curto antecipado admite vírgula facultativa.'],
+  ['ce', 'Em "O réu, isto é, o acusado, não compareceu", as vírgulas isolam corretamente a expressão explicativa.', true, 'Certo. Expressões como "isto é" e "ou seja" são isoladas por vírgulas.'],
+  ['me', 'Assinale a alternativa corretamente pontuada.', ['Os servidores, que estavam na sala, assinaram a ata.', 'Os servidores que estavam na sala, assinaram a ata.', 'Os servidores, que estavam na sala assinaram a ata.', 'Os servidores que, estavam na sala, assinaram a ata.', 'Os servidores, assinaram a ata.'], 0, 'Correta a A: a oração explicativa está isolada por duas vírgulas. B e E separam sujeito e verbo; C abre e não fecha a intercalação; D põe vírgula indevida após "que".'],
+  ['me', 'Em "Paulo, venha à sala de reuniões", a vírgula foi empregada para isolar:', ['o aposto', 'o vocativo', 'o sujeito', 'o adjunto adverbial', 'a oração adjetiva'], 1, 'Correta a B: "Paulo" é a pessoa a quem se dirige a fala, ou seja, vocativo.'],
+  ['me', 'Qual frase tem vírgula usada para indicar a omissão de um verbo?', ['O juiz leu a sentença; o escrivão, a ata.', 'O juiz, cansado, leu a sentença.', 'Senhor juiz, leia a sentença.', 'O juiz leu a sentença, e o réu chorou.', 'Hoje, o juiz leu a sentença.'], 0, 'Correta a A: a vírgula substitui o verbo "leu" na segunda oração (zeugma).'],
+  ['me', 'Assinale a frase em que a retirada das vírgulas MUDA o sentido.', ['Hoje, haverá reunião.', 'Os médicos, que trabalham no plantão, receberão bônus.', 'Em 2024, o órgão abriu concurso.', 'No entanto, a prova foi adiada.', 'Felizmente, todos passaram.'], 1, 'Correta a B: com vírgulas, todos os médicos trabalham no plantão; sem vírgulas, só os que trabalham no plantão recebem bônus. Nas demais, a vírgula é facultativa ou de estilo.'],
+  ['ce', 'Na frase "Ele não veio, pois estava doente", a vírgula antes de "pois" está correta.', true, 'Certo. Separa a oração coordenada explicativa.'],
+  ['ce', 'O ponto e vírgula pode separar itens de uma enumeração longa, como incisos de uma lei.', true, 'Certo. É o uso típico em leis e editais.'],
+  ['me', 'Em "Brasília, capital federal, foi inaugurada em 1960", o termo entre vírgulas é:', ['vocativo', 'aposto explicativo', 'adjunto adverbial', 'oração restritiva', 'sujeito'], 1, 'Correta a B: "capital federal" explica o termo "Brasília".'],
+  ['ce', 'Em "O candidato estudou, revisou, fez simulados e foi aprovado", as vírgulas separam termos de mesma função coordenados.', true, 'Certo. Separam orações coordenadas assindéticas em sequência.'],
+  ['ce', 'Em "A prova, será realizada no domingo", a vírgula está correta por isolar o sujeito.', false, 'Errado. Não se separa o sujeito ("A prova") do verbo por vírgula.']
+]);
+
+X('port', 'acentuacao', [
+  ['ce', 'As palavras "assembleia", "plateia" e "colmeia" perderam o acento com o Novo Acordo.', true, 'Certo. São paroxítonas com ditongo aberto "ei", que perdeu o acento.'],
+  ['ce', 'A palavra "chapéu" perdeu o acento com o Novo Acordo Ortográfico.', false, 'Errado. "Chapéu" é oxítona com ditongo aberto "éu" e mantém o acento.'],
+  ['ce', '"Enjoo" e "abençoo" são grafados sem acento circunflexo após o Novo Acordo.', true, 'Certo. Caiu o acento do hiato "oo".'],
+  ['ce', '"Hífen" é acentuado por ser paroxítona terminada em "n", mas seu plural "hifens" não leva acento.', true, 'Certo. Paroxítonas terminadas em "ens" não são acentuadas.'],
+  ['ce', 'A palavra "juiz" deve receber acento agudo no "i".', false, 'Errado. O "i" tônico do hiato não é acentuado quando forma sílaba com "z" ("ju-iz"). Já "juízes" leva acento.'],
+  ['ce', 'O verbo "pôr" mantém o acento diferencial em relação à preposição "por".', true, 'Certo. É um dos acentos diferenciais que permaneceram.'],
+  ['ce', 'Após o Novo Acordo, "para" (verbo parar) continua com acento agudo para se diferenciar da preposição.', false, 'Errado. O acento diferencial de "pára" caiu: hoje se escreve "para" nos dois casos.'],
+  ['me', 'Assinale a alternativa em que TODAS as palavras estão corretamente acentuadas.', ['idéia, herói, vôo', 'ideia, herói, voo', 'ideia, heroi, voo', 'idéia, heroi, vôo', 'ideia, herói, vôo'], 1, 'Correta a B: ideia (paroxítona, sem acento), herói (oxítona, mantém), voo (hiato "oo", sem acento).'],
+  ['me', 'Qual palavra é acentuada pela mesma regra de "fácil"?', ['café', 'túnel', 'lâmpada', 'saúde', 'avó'], 1, 'Correta a B: "fácil" e "túnel" são paroxítonas terminadas em "l". Café e avó são oxítonas; lâmpada é proparoxítona; saúde segue a regra do hiato.'],
+  ['me', 'Assinale a palavra INCORRETAMENTE grafada segundo o Novo Acordo.', ['jiboia', 'feiura', 'pôde (passado)', 'lêem', 'linguiça'], 3, 'Correta a D: a forma atual é "leem", sem acento. As demais estão corretas.'],
+  ['me', 'As palavras "público", "médico" e "lâmpada" são acentuadas porque são:', ['oxítonas', 'paroxítonas terminadas em vogal', 'proparoxítonas', 'monossílabas tônicas', 'hiatos'], 2, 'Correta a C: todas as proparoxítonas são acentuadas.'],
+  ['ce', 'A forma "eles têm" leva circunflexo para se diferenciar de "ele tem".', true, 'Certo. Acento diferencial de número que permaneceu.'],
+  ['ce', 'As palavras "saída" e "baú" recebem acento pela regra do hiato.', true, 'Certo. O "i" e o "u" tônicos, sozinhos na sílaba, formando hiato, são acentuados.'],
+  ['me', 'Qual destas palavras NÃO deve ser acentuada?', ['caráter', 'tórax', 'item', 'órfã', 'vírus'], 2, 'Correta a C: "item" é paroxítona terminada em "em", logo sem acento. As demais são paroxítonas terminadas em r, x, ã e us.'],
+  ['ce', '"Pode" (presente) e "pôde" (passado) se diferenciam pelo acento circunflexo, que continua obrigatório.', true, 'Certo. É acento diferencial mantido pelo Acordo.'],
+  ['ce', 'A palavra "frequência" ainda é escrita com trema na norma atual.', false, 'Errado. O trema foi abolido em palavras portuguesas: "frequência".'],
+  ['me', 'Assinale a oxítona corretamente acentuada.', ['jacaré', 'tatu', 'caju', 'urubu', 'funil'], 0, 'Correta a A: oxítona terminada em "e" é acentuada. Oxítonas terminadas em "u" e "l" não levam acento.']
+]);
