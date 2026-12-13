@@ -243,7 +243,6 @@ const FAQ = [
   ['E se eu não gostar?', 'Você tem 7 dias de garantia. Pede o reembolso pela Kiwify e recebe o valor de volta.'],
   ['Meu progresso fica salvo?', 'Sim, no aparelho que você usa. Para trocar de aparelho, use Ajustes > Backup para levar seu progresso.'],
   ['O conteúdo é atualizado?', 'Os temas foram escolhidos por serem estáveis e cobrados há anos. Conteúdos que mudam com frequência ficam de fora para você não estudar algo desatualizado.']];
-const DEPOIMENTOS = []; // só depoimentos reais, com autorização
 
 function renderSales() {
   $('#nav').classList.add('hidden'); hideTrialBar();
@@ -301,7 +300,7 @@ function renderSales() {
       .map(r => `<div>${r[0]}</div><div class="no">${r[1]}</div><div class="yes">${r[2]}</div>`).join('')}</div>
   </section>
 
-  ${DEPOIMENTOS.length ? `<section><h2 class="sec">Quem já usa</h2>${DEPOIMENTOS.map(d => `<div class="card"><div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><div class="tiny" style="margin-top:6px">${esc(d.n)}</div></div>`).join('')}</section>` : ''}
+  <section id="dep" class="hidden"></section>
 
   <section id="preco"><div class="price-card">
     <div class="eyebrow">Acesso completo por 1 ano</div>
@@ -332,6 +331,11 @@ function renderSales() {
   const showArea = k => { setSubj(k); $('#area').innerHTML = `<div class="muted small" style="margin-bottom:10px">${AREAS.find(a => a[0] === k)[2]}</div>` + SUBJ.map(m => `<div class="row" style="margin-bottom:8px">${subIcon(m.id)}<div class="grow"><b class="small">${m.nome}</b><div class="tiny">${m.topicos.length} tópicos · ${m.topicos.reduce((a, t) => a + t.questoes.length, 0)} questões</div></div>${m.trilha && m.id !== 'etica' ? '<span class="pill">trilha</span>' : ''}</div>`).join(''); app.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.a === k)); };
   app.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showArea(b.dataset.a));
   showArea('tribunais');
+  fetch('/api/avaliacao').then(r => r.json()).then(list => {
+    if (!Array.isArray(list) || !list.length || !$('#dep')) return;
+    $('#dep').innerHTML = `<h2 class="sec">Quem já usa</h2>` + list.slice(0, 8).map(d => `<div class="card"><div class="stars">${'★'.repeat(d.estrelas)}${'☆'.repeat(5 - d.estrelas)}</div><p style="margin:6px 0">“${esc(d.texto)}”</p><div class="tiny">${esc(d.nome || 'Usuário')}${d.concurso ? ' · ' + esc(d.concurso) : ''}</div></div>`).join('');
+    $('#dep').classList.remove('hidden');
+  }).catch(() => {});
 }
 
 /* ---------- teste grátis ---------- */
@@ -365,6 +369,7 @@ function renderGate() {
   app.innerHTML = `<div class="ob"><div style="margin-top:8vh"><div class="landing-ic">P</div><h1>${comprou ? 'Compra recebida! 🎉' : 'Entrar no Plano Posse'}</h1>
     <p class="muted" style="margin:10px 0 18px">Use o mesmo e-mail da sua compra na Kiwify.${comprou ? ' Se não entrar de primeira, aguarde 1 minuto e tente de novo.' : ''}</p>
     <form id="gf"><input type="email" id="ge" placeholder="seu@email.com" autocomplete="email" required style="font-size:16px">
+    <details style="margin-top:10px"><summary class="small muted" style="cursor:pointer">Tenho um código de acesso</summary><input id="gc" placeholder="PP-XXXXX" autocomplete="off" style="margin-top:8px;text-transform:uppercase"></details>
     <button class="btn full" id="gb" style="margin-top:12px">Entrar</button></form>
     <p class="small" id="gm" style="margin-top:14px;color:var(--bad)"></p>
     ${comprou ? '' : '<p class="muted small" style="margin-top:20px"><a href="#" id="vt" class="acc">Voltar</a></p>'}
@@ -373,9 +378,11 @@ function renderGate() {
   $('#gf').onsubmit = e => {
     e.preventDefault();
     const email = $('#ge').value.trim().toLowerCase(); const b = $('#gb'); b.disabled = true; b.textContent = 'Conferindo...';
-    fetch('/api/acesso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) })
+    const codigo = ($('#gc') && $('#gc').value.trim()) || '';
+    fetch('/api/acesso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, codigo }) })
       .then(r => r.json()).then(d => {
         if (d.ok) { st.acesso = { ok: true, email, token: d.token, check: Date.now() }; save(); hideTrialBar(); route = { name: 'hoje', arg: null }; render(); toast('Acesso liberado. Bons estudos!'); }
+        else if (d.erro === 'codigo' || d.erro === 'codigo_usado') { $('#gm').textContent = d.erro === 'codigo' ? 'Código inválido. Confira e tente de novo.' : 'Esse código já foi usado com outro e-mail.'; b.disabled = false; b.textContent = 'Entrar'; }
         else { $('#gm').textContent = 'Não encontramos uma compra aprovada com este e-mail. Confira se é o mesmo e-mail usado na Kiwify. Se você acabou de comprar, aguarde 1 minuto e tente de novo.'; b.disabled = false; b.textContent = 'Entrar'; }
       }).catch(() => { $('#gm').textContent = 'Sem conexão. Tente de novo em instantes.'; b.disabled = false; b.textContent = 'Entrar'; });
   };
@@ -678,11 +685,34 @@ function vQuizEnd() {
     <p class="muted">${quiz.title}</p>
     <div class="kpis" style="margin:18px 0"><div class="kpi"><b>${ok}/${n}</b><span>acertos</span></div><div class="kpi"><b>${Math.round(ok / n * 100)}%</b><span>aproveitamento</span></div>
       <div class="kpi"><b>${pad(Math.floor(secs / 60))}:${pad(secs % 60)}</b><span>tempo</span></div><div class="kpi"><b>${errosIds().length}</b><span>no caderno de erros</span></div></div>
+    ${avaliarHTML()}
     ${ok / n < 0.75 ? '<div class="notice">Abaixo de 75% de acerto, o seu plano vai dar mais tempo a essa matéria nos próximos dias.</div>' : ''}
     ${quiz.simulado ? `<h2>Gabarito comentado</h2>${quiz.ids.map((x, k) => { const q = Q[x]; const right = quiz.ans[x] === q.ans; return `<div class="card"><div class="q-meta"><span class="pill">${k + 1}</span><span class="pill" style="color:${right ? 'var(--acc)' : 'var(--bad)'}">${right ? 'Acertou' : 'Errou'}</span><span class="pill">${S[q.s].nome}</span></div><div class="small" style="margin-bottom:8px">${esc(q.enunc)}</div><div class="coment ${right ? '' : 'bad'}"><b>Resposta: ${q.tipo === 'ce' ? q.ops[q.ans] : L[q.ans] + ') ' + esc(q.ops[q.ans])}.</b> ${esc(q.com)}</div></div>`; }).join('')}` : ''}
     <div class="row" style="margin-top:14px">${b ? '<button class="btn grow" id="cb">Concluir bloco</button>' : ''}<button class="btn ${b ? 'ghost' : ''} grow" id="dn">${b ? 'Voltar sem concluir' : 'Voltar'}</button></div>`;
   const cb = $('#cb'); if (cb) cb.onclick = () => { completeBlock(b.d, b.i); quiz = null; go('hoje'); };
   $('#dn').onclick = () => { const back = b ? 'hoje' : 'estudar'; quiz = null; go(back); };
+  bindAvaliar();
+}
+function totalRespostas() { let n = 0; for (const k in st.qlog) n += st.qlog[k].n; return n; }
+function avaliarHTML() {
+  if (st.avaliou || totalRespostas() < 10) return '';
+  return `<div class="card" id="av"><h3>O que está achando do Plano Posse?</h3><p class="muted small" style="margin:4px 0 10px">Sua opinião ajuda a melhorar o app e outros concurseiros a decidir.</p>
+    <div class="stars-in" id="avs">${[1, 2, 3, 4, 5].map(i => `<button data-s="${i}">★</button>`).join('')}</div>
+    <textarea id="avt" rows="3" placeholder="Conte em poucas palavras como o app está te ajudando (ou o que falta)" style="width:100%;margin-top:10px;font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
+    <div class="row" style="margin-top:8px"><input id="avn" placeholder="Seu nome (ex.: Ana P.)" maxlength="40"><input id="avc" placeholder="Concurso que vai prestar" maxlength="40"></div>
+    <label class="small muted" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="ava" style="width:auto;margin-top:3px"> Autorizo o Plano Posse a publicar este comentário com meu nome e concurso no site.</label>
+    <div class="row" style="margin-top:12px"><button class="btn grow" id="avok">Enviar avaliação</button><button class="btn ghost" id="avx">Agora não</button></div></div>`;
+}
+function bindAvaliar() {
+  if (!$('#av')) return; let estrelas = 0;
+  app.querySelectorAll('#avs button').forEach(b => b.onclick = () => { estrelas = +b.dataset.s; app.querySelectorAll('#avs button').forEach(x => x.classList.toggle('on', +x.dataset.s <= estrelas)); });
+  $('#avx').onclick = () => { st.avaliou = 'pulou'; save(); $('#av').remove(); };
+  $('#avok').onclick = () => {
+    if (!estrelas) return toast('Escolha de 1 a 5 estrelas.');
+    const body = { estrelas, texto: $('#avt').value, nome: $('#avn').value, concurso: $('#avc').value, autoriza: $('#ava').checked, email: st.acesso && st.acesso.email };
+    fetch('/api/avaliacao', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => {});
+    st.avaliou = 'sim'; save(); $('#av').innerHTML = '<h3>Obrigado pela avaliação! 💚</h3>';
+  };
 }
 
 /* ---------- FLASHCARDS ---------- */
