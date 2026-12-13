@@ -267,8 +267,8 @@ function renderOnboarding() {
       <h1>Seu plano de estudos para concurso de nível médio, montado em 2 minutos.</h1>
       <p class="muted" style="margin:12px 0 26px">Responda o diagnóstico e o Plano Posse monta seu cronograma da semana, que se ajusta sozinho conforme você estuda e erra.</p>
       ${[['1', 'Cronograma que se ajusta', 'Perdeu um dia? O plano redistribui o tempo. Errou muito numa matéria? Ela ganha mais espaço.'],
-         ['2', 'Resumos diretos', 'Só o que mais cai em Português, RLM, Informática, Constitucional e Administrativo.'],
-         ['3', 'Questões comentadas', 'Estilo múltipla escolha e Certo/Errado, com o porquê de cada alternativa.'],
+         ['2', 'Resumos diretos + trilha da sua área', 'Base de nível médio e matérias da sua área: Tribunais, INSS, carreiras policiais ou prefeituras.'],
+         ['3', 'Mais de 600 questões comentadas', 'Múltipla escolha e Certo/Errado, com o porquê de cada alternativa. As que você nunca viu e as que errou vêm primeiro.'],
          ['4', 'Flashcards com revisão espaçada', 'O app decide o dia certo de revisar cada card para você não esquecer.']]
         .map(f => `<div class="feat"><span class="fi">${f[0]}</span><div><b>${f[1]}</b><div class="muted small">${f[2]}</div></div></div>`).join('')}
       </div>

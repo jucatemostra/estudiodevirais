@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0b0e13;font-family:Inter,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 18%,#173a2a 0%,#0b0e13 70%)}
+#cap{position:absolute;left:40px;right:40px;top:58px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:54px;line-height:1.08;letter-spacing:-.02em;transition:opacity .25s,transform .25s}
+#cap b{color:#2fbf71}
+#cap.hide{opacity:0;transform:translateY(12px)}
+#phone{position:absolute;left:50%;top:330px;width:420px;height:880px;transform:translateX(-50%);border-radius:46px;background:#000;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px #2a3040}
+#phone iframe{width:390px;height:844px;border:0;border-radius:36px;transform:scale(1.0);transform-origin:0 0;background:#0f1218}
+#demo{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:18px;color:#6f788b;font-weight:500}
+#end{position:absolute;inset:0;background:#0b0e13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;padding:60px}
+#end.on{opacity:1}
+#end .logo{width:120px;height:120px;border-radius:32px;background:#2fbf71;color:#05230f;font-size:64px;font-weight:900;display:grid;place-items:center}
+#end h1{font-size:60px;font-weight:900;letter-spacing:-.02em}
+#end p{font-size:32px;color:#c6ccd8;line-height:1.3}
+#end .price{font-size:44px;font-weight:900;color:#2fbf71}
+#end .cta{margin-top:10px;background:#2fbf71;color:#05230f;font-weight:900;font-size:34px;padding:22px 40px;border-radius:20px}
+.tap{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid #fff;pointer-events:none;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform .25s,opacity .25s;z-index:5}
+.tap.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+</style></head><body>
+<div id="bg"></div><div id="cap" class="hide"></div>
+<div id="phone"><iframe id="f"></iframe></div>
+<div id="demo">Demonstração do app · dados ilustrativos</div>
+<div id="end"><div class="logo">P</div><h1>Plano Posse</h1><p id="endtxt"></p><div class="price">R$ 97 · acesso por 1 ano</div><div class="cta">Toque em Saiba mais</div></div>
+<div class="tap" id="tap"></div>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'A';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const F = document.getElementById('f');
+const D = () => F.contentDocument;
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+async function cap(html) { const c = document.getElementById('cap'); c.classList.add('hide'); await sleep(260); c.innerHTML = '<div>' + html + '</div>'; c.classList.remove('hide'); }
+async function tap(sel, i = 0) {
+  const el = D().querySelectorAll(sel)[i]; if (!el) { console.log('no', sel); return; }
+  el.scrollIntoView({ block: 'center' }); await sleep(120);
+  const r = el.getBoundingClientRect(), fr = F.getBoundingClientRect();
+  const t = document.getElementById('tap'); t.style.left = (fr.left + r.left + r.width / 2) + 'px'; t.style.top = (fr.top + r.top + r.height / 2) + 'px';
+  t.classList.add('on'); await sleep(260); el.click(); await sleep(140); t.classList.remove('on');
+}
+async function scroll(y, ms = 900) { const w = F.contentWindow; const y0 = w.scrollY, n = Math.round(ms / 16); for (let i = 1; i <= n; i++) { w.scrollTo(0, y0 + (y - y0) * (1 - Math.cos(Math.PI * i / n)) / 2); await sleep(16); } }
+function seed(withStats) {
+  const prof = { concurso: 'inss', prova: plus(90), horas: 2, dias: [0, 1, 2, 3, 4, 5, 6], nivel: { port: 2, rlm: 1, info: 2, const: 2, adm: 2, seguridade: 1, l8112: 2, etica: 2 }, criado: plus(-20) };
+  const st = { acesso: null, profile: prof, week: null, ptr: {}, qlog: {}, cards: {}, newDay: { d: '', n: 0 }, days: {}, cardsTotal: 0 };
+  if (withStats) {
+    const acc = { port: .82, rlm: .58, info: .77, const: .7, adm: .74, seguridade: .63, l8112: .8, etica: .9 };
+    Object.entries(acc).forEach(([s, a]) => { for (let i = 0; i < 20; i++) st.qlog[`${s}.x${i}.0`] = { n: 1, ok: Math.random() < a ? 1 : 0, last: true }; });
+    for (let i = 0; i < 28; i++) if (i % 7 !== 3) st.days[plus(-i)] = { min: 60 + (i * 37) % 90, q: 10 + i % 15, ok: 8, c: 12 };
+    st.cardsTotal = 412;
+  }
+  localStorage.setItem('plano_posse_v1', JSON.stringify(st));
+}
+async function end(txt) { document.getElementById('endtxt').innerHTML = txt; document.getElementById('end').classList.add('on'); await sleep(3200); }
+async function load() { F.src = '/posse/index.html?' + Date.now(); await new Promise(r => F.onload = r); await sleep(500); }
+
+const RUN = {
+  async A() { // dor + diagnóstico + plano que se ajusta
+    localStorage.removeItem('plano_posse_v1'); await load();
+    await cap('Estuda, estuda…<br>e sente que <b>não sai do lugar?</b>'); await sleep(2300);
+    await cap('Responda <b>4 perguntas</b>'); await tap('#nx'); await sleep(300);
+    await tap('[data-c=inss]'); await tap('#nx'); await sleep(200);
+    await tap('#sd'); await tap('#nx'); await sleep(200);
+    await tap('[data-h="2"]'); await tap('[data-d="0"]'); await tap('[data-d="6"]'); await tap('#nx'); await sleep(200);
+    await tap('.seg[data-s=rlm] [data-v="1"]'); await tap('#nx'); await sleep(200);
+    await cap('e receba um <b>plano de estudos</b> feito pra você'); await sleep(2200);
+    await tap('#nx'); await sleep(900);
+    await cap('Perdeu um dia?<br>O plano <b>se reorganiza sozinho</b>'); await sleep(1200);
+    await tap('[data-go=semana]'); await sleep(500); await scroll(520, 1500); await sleep(900);
+    await end('Cronograma que se ajusta, <b>+600 questões comentadas</b> e flashcards para nível médio');
+  },
+  async B() { // questões comentadas
+    seed(false); await load();
+    await cap('<b>+600 questões</b><br>comentadas de nível médio'); await sleep(1600);
+    await tap('[data-go=estudar]'); await sleep(500);
+    await tap('.sub[data-s=port]'); await sleep(400); await tap('[data-t=crase]'); await sleep(600);
+    await cap('Resumo direto ao ponto…'); await scroll(700, 1800); await sleep(400);
+    await cap('…e o <b>porquê</b> de cada alternativa'); await tap('#qz'); await sleep(700);
+    await tap('.alt', 0); await sleep(1800); await scroll(300, 700); await sleep(900);
+    await tap('#nx'); await sleep(500); await scroll(0, 200);
+    await cap('Errou? Ela volta no seu <b>caderno de erros</b>'); await tap('.alt', 1); await sleep(2200);
+    await end('Português, RLM, Informática, Constitucional, Administrativo + a <b>trilha da sua área</b>');
+  },
+  async C() { // prova chegando + painel
+    seed(true); await load();
+    await cap('Sua prova é daqui a <b>90 dias?</b>'); await sleep(2200);
+    await cap('Veja onde você está <b>perdendo pontos</b>'); await tap('[data-go=painel]'); await sleep(800); await scroll(380, 1400); await sleep(1500);
+    await cap('Revise no <b>dia certo</b>, antes de esquecer'); await tap('[data-go=cards]'); await sleep(500); await tap('#go'); await sleep(700); await tap('#fc'); await sleep(1600);
+    await tap('[data-g="2"]'); await sleep(500); await tap('#fc'); await sleep(1300);
+    await end('Plano semanal que se ajusta, questões comentadas, flashcards e painel de desempenho');
+  }
+};
+window.START = Date.now();
+RUN[V]().then(() => { window.DONE = Date.now(); });
+</script></body></html>
