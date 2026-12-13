@@ -211,7 +211,7 @@ function subIcon(s) { return `<span class="ic" style="background:${S[s].cor}">${
 function pct(x) { return x == null ? '—' : Math.round(x * 100) + '%'; }
 
 /* ---------- acesso (comprador Kiwify) ---------- */
-const BUY_URL = ''; // link do checkout da Kiwify (preencher quando existir)
+const BUY_URL = 'https://pay.kiwify.com.br/gKBuxPd'; // checkout Kiwify
 const GATE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname);
 function needGate() { return GATE && !(st.acesso && st.acesso.ok); }
 function revalidate() {
@@ -221,12 +221,27 @@ function revalidate() {
 }
 function renderGate() {
   $('#nav').classList.add('hidden');
-  app.innerHTML = `<div class="ob"><div style="margin-top:8vh"><div class="landing-ic">P</div>
-    <h1>Entre no Plano Posse</h1><p class="muted" style="margin:10px 0 22px">Use o mesmo e-mail da sua compra na Kiwify.</p>
+  const comprou = /comprou=1/.test(location.search);
+  const venda = comprou ? '' : `<div style="margin-top:6vh"><div class="landing-ic">P</div>
+    <h1>Pare de estudar sem rumo para concurso</h1>
+    <p class="muted" style="margin:10px 0 18px">O Plano Posse monta seu cronograma de estudos para concursos de nível médio e reorganiza tudo sozinho quando você perde um dia.</p>
+    <div class="card"><ul style="margin:0;padding-left:18px;line-height:1.7">
+      <li><b>Diagnóstico em 2 minutos</b> e plano semanal feito para as suas horas</li>
+      <li><b>Mais de 600 questões comentadas</b>, com o porquê de cada resposta</li>
+      <li>Resumos diretos, <b>flashcards com revisão espaçada</b> e simulados</li>
+      <li>Caderno de erros e painel mostrando onde você perde pontos</li>
+      <li>Base de nível médio (Português, RLM, Informática, Constitucional, Administrativo) + <b>trilhas</b> para Tribunais, INSS, carreiras policiais e Ética</li>
+    </ul></div>
+    <div class="card" style="text-align:center"><div class="muted small">Acesso por 1 ano, no celular ou no computador</div>
+      <div style="font-size:34px;font-weight:900;margin:6px 0">R$ 97</div>
+      <a class="btn full" href="${BUY_URL}" style="display:block;text-decoration:none">Quero meu plano</a>
+      <div class="tiny" style="margin-top:10px">Pagamento seguro pela Kiwify · 7 dias de garantia</div></div>
+    <h2 style="margin-top:28px">Já comprou? Entre aqui</h2></div>`;
+  app.innerHTML = `<div class="ob">${venda}<div style="margin-top:${comprou ? '8vh' : '6px'}">${comprou ? '<div class="landing-ic">P</div><h1>Compra recebida! 🎉</h1>' : ''}
+    <p class="muted" style="margin:10px 0 18px">Use o mesmo e-mail da sua compra na Kiwify.${comprou ? ' Se não entrar de primeira, aguarde 1 minuto e tente de novo.' : ''}</p>
     <form id="gf"><input type="email" id="ge" placeholder="seu@email.com" autocomplete="email" required style="font-size:16px">
     <button class="btn full" id="gb" style="margin-top:12px">Entrar</button></form>
     <p class="small" id="gm" style="margin-top:14px;color:var(--bad)"></p>
-    ${BUY_URL ? `<p class="muted small" style="margin-top:20px">Ainda não tem acesso? <a href="${BUY_URL}" style="color:var(--acc)">Garanta o seu aqui</a>.</p>` : ''}
     <p class="tiny" style="margin-top:26px">Seu progresso fica salvo neste aparelho. Em outro aparelho, entre com o mesmo e-mail e use Ajustes > Backup para levar o progresso.</p></div></div>`;
   $('#gf').onsubmit = e => {
     e.preventDefault();
