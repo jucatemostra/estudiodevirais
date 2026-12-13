@@ -90,8 +90,25 @@ const RUN = {
     await cap('Revise no <b>dia certo</b>, antes de esquecer'); await tap('[data-go=cards]'); await sleep(500); await tap('#go'); await sleep(700); await tap('#fc'); await sleep(1600);
     await tap('[data-g="2"]'); await sleep(500); await tap('#fc'); await sleep(1300);
     await end('Plano semanal que se ajusta, questões comentadas, flashcards e painel de desempenho');
-  }
+  },
+  async I() { await area('inss', 'seguridade', 'beneficios', 'Vai fazer o<br><b>concurso do INSS?</b>', 'O plano já inclui <b>Seguridade Social</b>, Lei 8.112 e Ética', 'Trilha INSS: <b>Seguridade, Lei 8.112 e Ética</b> + toda a base de nível médio'); },
+  async P() { await area('policial', 'penal', 'excludentes', 'Quer passar em<br><b>carreira policial?</b>', '<b>Penal e Processo Penal</b> já entram no seu plano', 'Trilha policial: <b>Penal, Processo Penal e Ética</b> + toda a base de nível médio'); },
+  async T() { await area('tribunais', 'l8112', 'disciplinar', 'Mira em<br><b>Técnico de Tribunal?</b>', '<b>Lei 8.112 e Ética</b> já entram no seu plano', 'Trilha Tribunais: <b>Lei 8.112 e Ética</b> + toda a base de nível médio'); }
 };
+async function area(c, s, t, hook, cap2, endTxt) {
+  localStorage.removeItem('plano_posse_v1'); await load();
+  await cap(hook); await sleep(2300);
+  await cap('Escolha sua área'); await tap('#nx'); await sleep(300);
+  await tap('[data-c=' + c + ']'); await sleep(500); await tap('#nx'); await sleep(200);
+  await tap('#sd'); await tap('#nx'); await sleep(200);
+  await tap('[data-h="2"]'); await tap('[data-d="0"]'); await tap('[data-d="6"]'); await tap('#nx'); await sleep(200);
+  await tap('#nx'); await sleep(200); await tap('#nx'); await sleep(700);
+  await cap(cap2); await tap('[data-go=estudar]'); await sleep(600);
+  await tap('.sub[data-s=' + s + ']'); await sleep(900); await tap('[data-t=' + t + ']'); await sleep(700);
+  await cap('Questões com o <b>porquê</b> de cada resposta'); await tap('#qz'); await sleep(900);
+  await tap('.alt', 0); await sleep(1900); await scroll(320, 800); await sleep(1300);
+  await end(endTxt);
+}
 window.START = Date.now();
 RUN[V]().then(() => { window.DONE = Date.now(); });
 </script></body></html>
