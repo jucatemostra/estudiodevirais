@@ -219,36 +219,163 @@ function revalidate() {
   fetch('/api/acesso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: st.acesso.email, token: st.acesso.token }) })
     .then(r => r.json()).then(d => { if (d.ok) { st.acesso.check = Date.now(); save(); } else if (d.erro) { st.acesso = null; save(); render(); } }).catch(() => {});
 }
+const TRIAL_Q = 15, TRIAL_C = 15;
+function trial() { return needGate(); }
+function trialData() { return st.trial || (st.trial = { q: 0, c: 0 }); }
+let trialStarted = false;
+
+/* ---------- página de venda ---------- */
+function stats() {
+  const qs = Object.keys(Q).length, cs = Object.keys(C).length;
+  const tps = ALL.reduce((a, m) => a + m.topicos.length, 0);
+  return { qs, cs, tps, mats: ALL.length };
+}
+const AREAS = [
+  ['tribunais', 'Tribunais', 'TJ, TRT, TRE · Técnico Judiciário'],
+  ['inss', 'INSS', 'Técnico do Seguro Social'],
+  ['policial', 'Policial', 'Agente, escrivão e similares'],
+  ['prefeitura', 'Prefeituras', 'Assistente e agente administrativo']];
+const FAQ = [
+  ['É um aplicativo? Preciso instalar?', 'É um app que abre no navegador do celular ou do computador. Não precisa instalar nada. Se quiser, adicione à tela inicial do celular para abrir como um app.'],
+  ['Serve para o meu concurso?', 'O Plano Posse cobre a base que cai na maioria das provas de nível médio (Português, Raciocínio Lógico, Informática, Direito Constitucional, Direito Administrativo e Ética) e tem trilhas com matérias específicas de Tribunais (Lei 8.112), INSS (Seguridade Social) e carreiras policiais (Penal e Processo Penal). Matérias muito específicas de um edital (por exemplo, legislação local) não estão incluídas.'],
+  ['Como recebo o acesso?', 'Logo depois da compra aprovada, você entra no app com o mesmo e-mail usado na Kiwify. Pix e cartão liberam em poucos minutos.'],
+  ['Por quanto tempo tenho acesso?', 'Por 1 ano a partir da compra, com todas as funções liberadas.'],
+  ['E se eu não gostar?', 'Você tem 7 dias de garantia. Pede o reembolso pela Kiwify e recebe o valor de volta.'],
+  ['Meu progresso fica salvo?', 'Sim, no aparelho que você usa. Para trocar de aparelho, use Ajustes > Backup para levar seu progresso.'],
+  ['O conteúdo é atualizado?', 'Os temas foram escolhidos por serem estáveis e cobrados há anos. Conteúdos que mudam com frequência ficam de fora para você não estudar algo desatualizado.']];
+const DEPOIMENTOS = []; // só depoimentos reais, com autorização
+
+function renderSales() {
+  $('#nav').classList.add('hidden'); hideTrialBar();
+  const n = stats();
+  const qid = Object.keys(Q).find(k => k.startsWith('port.crase.') && Q[k].tipo === 'me') || Object.keys(Q)[0];
+  const q = Q[qid]; const L = 'ABCDE';
+  const cid = Object.keys(C).find(k => k.startsWith('const.remedios.')) || Object.keys(C)[0]; const c = C[cid];
+  const cta = (t = 'Fazer meu diagnóstico grátis') => `<button class="btn full xl go-trial">${t}</button><div class="tiny center" style="margin-top:8px">Leva 2 minutos · não precisa de cartão</div>`;
+  app.innerHTML = `<div class="sales">
+  <div class="top"><div class="brand"><span class="logo">P</span>Plano Posse</div><button class="btn ghost sm" id="lg">Já comprei · Entrar</button></div>
+  <section class="shero">
+    <div class="eyebrow">Concursos de nível médio · Tribunais · INSS · Policial · Prefeituras</div>
+    <h1 class="big">Pare de estudar no improviso. Tenha um plano que <span class="acc">se ajusta sozinho</span>.</h1>
+    <p class="lead">Faça um diagnóstico de 2 minutos e receba seu cronograma da semana, com resumos, ${n.qs}+ questões comentadas e flashcards. Perdeu um dia ou errou muito numa matéria? O plano se reorganiza.</p>
+    ${cta()}
+    <div class="nums"><div><b>${n.qs}+</b><span>questões comentadas</span></div><div><b>${n.cs}+</b><span>flashcards</span></div><div><b>${n.tps}</b><span>tópicos com resumo</span></div></div>
+  </section>
+
+  <section><h2 class="sec">Teste agora: responda esta questão</h2>
+    <div class="card demo" id="dq"><div class="q-meta"><span class="pill"><span class="dot" style="background:${S[q.s].cor}"></span>${S[q.s].nome}</span><span class="pill">${topicOf(q.s, q.t).nome}</span></div>
+      <div class="q-text">${esc(q.enunc)}</div>
+      ${q.ops.map((o, k) => `<button class="alt" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}
+      <div id="dqc"></div></div>
+    <p class="muted small center">É assim em todas as questões: você vê na hora o porquê da resposta certa e das erradas.</p>
+  </section>
+
+  <section><h2 class="sec">Você se reconhece em alguma dessas?</h2>
+    ${['Estuda horas e sente que não sai do lugar.', 'Senta para estudar e não sabe por qual matéria começar.', 'Esquece na semana seguinte o que estudou.', 'Monta um cronograma, perde um dia e desanima.', 'Resolve questões, mas não sabe onde está errando mais.']
+      .map(t => `<div class="pain"><span>✕</span>${t}</div>`).join('')}
+    <p class="muted" style="margin-top:12px">O problema quase nunca é falta de esforço. É estudar sem um plano que diga <b>o que</b> estudar hoje, <b>quanto tempo</b> e <b>quando revisar</b>.</p>
+  </section>
+
+  <section><h2 class="sec">Como funciona</h2>
+    ${[['Diagnóstico', 'Você diz o concurso, a data da prova, quantas horas tem por dia e onde está fraco.'],
+       ['Plano da semana', 'O app distribui as matérias pelos seus dias, com mais tempo para o que mais pesa e para onde você está fraco.'],
+       ['Estuda e treina', 'Cada bloco tem resumo direto e questões comentadas. As que você nunca viu e as que errou vêm primeiro.'],
+       ['Revisa no dia certo', 'Os flashcards voltam pouco antes de você esquecer. Perdeu um dia? O plano se reorganiza sozinho.']]
+      .map((f, i) => `<div class="step"><span class="num">${i + 1}</span><div><b>${f[0]}</b><div class="muted small">${f[1]}</div></div></div>`).join('')}
+  </section>
+
+  <section><h2 class="sec">Teste um flashcard</h2>
+    <div class="fc" id="dfc"><div class="fc-in"><div class="fc-face"><span class="tiny">${S[c.s].nome}</span>${md(c.f)}<span class="tiny" style="top:auto;bottom:14px">toque para ver a resposta</span></div>
+      <div class="fc-face back"><span class="tiny">Resposta</span>${md(c.b)}</div></div></div>
+    <p class="muted small center">Você marca se lembrou (Errei, Difícil, Bom, Fácil) e o app decide quando esse card volta.</p>
+  </section>
+
+  <section><h2 class="sec">Matérias da sua área</h2>
+    <div class="tabs" id="tabs">${AREAS.map(([k, nm], i) => `<button data-a="${k}" class="${i ? '' : 'on'}">${nm}</button>`).join('')}</div>
+    <div class="card" id="area"></div>
+  </section>
+
+  <section><h2 class="sec">Estudar sozinho x com o Plano Posse</h2>
+    <div class="cmp"><div class="h"></div><div class="h">Sozinho com PDFs</div><div class="h acc">Plano Posse</div>
+    ${[['O que estudar hoje', 'Você decide no chute', 'Já vem no plano do dia'], ['Perdeu um dia', 'Cronograma fura', 'Plano se reorganiza'], ['Revisão', 'Quando lembra', 'No dia certo, automático'], ['Seus erros', 'Espalhados', 'Caderno de erros e painel'], ['Questões', 'Gabarito seco', 'Comentário em cada uma']]
+      .map(r => `<div>${r[0]}</div><div class="no">${r[1]}</div><div class="yes">${r[2]}</div>`).join('')}</div>
+  </section>
+
+  ${DEPOIMENTOS.length ? `<section><h2 class="sec">Quem já usa</h2>${DEPOIMENTOS.map(d => `<div class="card"><div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><div class="tiny" style="margin-top:6px">${esc(d.n)}</div></div>`).join('')}</section>` : ''}
+
+  <section id="preco"><div class="price-card">
+    <div class="eyebrow">Acesso completo por 1 ano</div>
+    <ul>${[`Cronograma semanal que se ajusta sozinho`, `${n.qs}+ questões comentadas`, `${n.cs}+ flashcards com revisão espaçada`, `Resumos de ${n.tps} tópicos`, 'Trilhas: Tribunais, INSS, Policial e Ética', 'Simulados, caderno de erros e painel de desempenho', 'No celular e no computador']
+      .map(t => `<li>${CHECK}${t}</li>`).join('')}</ul>
+    <div class="anchor">Cursos e materiais para um único concurso costumam passar de R$ 150.</div>
+    <div class="price">R$ 97</div><div class="muted small" style="margin-bottom:14px">pagamento único · Pix ou cartão em até 12x</div>
+    <a class="btn full xl" href="${BUY_URL}">Quero meu acesso</a>
+    <div class="guar"><span>🛡️</span><div><b>Garantia de 7 dias</b><div class="small muted">Não gostou? Peça o reembolso pela Kiwify e receba seu dinheiro de volta.</div></div></div>
+  </div>
+  <p class="center small muted" style="margin-top:12px">Ainda na dúvida? <a href="#" class="go-trial acc">Faça o diagnóstico grátis primeiro</a>.</p></section>
+
+  <section><h2 class="sec">Perguntas frequentes</h2>
+    ${FAQ.map(f => `<details class="faq"><summary>${f[0]}</summary><p class="muted">${f[1]}</p></details>`).join('')}
+  </section>
+
+  <section class="shero" style="text-align:center"><h2 class="sec" style="margin-top:0">Seu plano fica pronto em 2 minutos</h2>${cta('Começar meu diagnóstico grátis')}</section>
+  <p class="tiny center" style="margin:24px 0 8px">Plano Posse é um material de estudo independente, sem vínculo com órgãos públicos ou bancas. Aprovação depende da sua dedicação.</p>
+  </div>`;
+  app.querySelectorAll('.go-trial').forEach(b => b.onclick = e => { e.preventDefault(); trialStarted = true; window.scrollTo(0, 0); render(); });
+  $('#lg').onclick = () => go('login');
+  app.querySelectorAll('#dq .alt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k; if ($('#dqc').innerHTML) return;
+    app.querySelectorAll('#dq .alt').forEach((x, i) => { x.disabled = true; if (i === q.ans) x.classList.add('right'); else if (i === k) x.classList.add('wrong'); });
+    $('#dqc').innerHTML = `<div class="coment ${k === q.ans ? '' : 'bad'}"><b>${k === q.ans ? 'Você acertou.' : 'Resposta: ' + L[q.ans] + '.'}</b> ${esc(q.com)}</div>`;
+  });
+  $('#dfc').onclick = () => $('#dfc').classList.toggle('flip');
+  const showArea = k => { setSubj(k); $('#area').innerHTML = `<div class="muted small" style="margin-bottom:10px">${AREAS.find(a => a[0] === k)[2]}</div>` + SUBJ.map(m => `<div class="row" style="margin-bottom:8px">${subIcon(m.id)}<div class="grow"><b class="small">${m.nome}</b><div class="tiny">${m.topicos.length} tópicos · ${m.topicos.reduce((a, t) => a + t.questoes.length, 0)} questões</div></div>${m.trilha && m.id !== 'etica' ? '<span class="pill">trilha</span>' : ''}</div>`).join(''); app.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.a === k)); };
+  app.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showArea(b.dataset.a));
+  showArea('tribunais');
+}
+
+/* ---------- teste grátis ---------- */
+function hideTrialBar() { const t = $('#trialbar'); if (t) t.remove(); document.body.classList.remove('has-tb'); }
+function trialBar() {
+  let t = $('#trialbar');
+  if (!t) { t = document.createElement('div'); t.id = 'trialbar'; document.body.prepend(t); }
+  document.body.classList.add('has-tb');
+  const d = trialData();
+  t.innerHTML = `<span>Teste grátis · ${Math.min(d.q, TRIAL_Q)}/${TRIAL_Q} questões</span><button class="btn sm" id="tbb">Desbloquear tudo</button>`;
+  $('#tbb').onclick = () => go('paywall');
+}
+function renderPaywall() {
+  $('#nav').classList.add('hidden'); hideTrialBar();
+  const n = stats(); const p = st.profile; const c = p && CONCURSOS[p.concurso];
+  app.innerHTML = `<div class="sales"><div class="top"><div class="brand"><span class="logo">P</span>Plano Posse</div><button class="btn ghost sm" id="bk">Voltar</button></div>
+    <section class="shero"><div class="eyebrow">Seu teste grátis ${trialData().q >= TRIAL_Q ? 'terminou' : 'está ativo'}</div>
+    <h1 class="big">Seu plano${c ? ' para <span class="acc">' + esc(c.nome.split(' (')[0]) + '</span>' : ''} já está pronto. Continue de onde parou.</h1>
+    <p class="lead">Desbloqueie todas as ${n.qs}+ questões, os ${n.cs}+ flashcards, simulados e o painel. Seu progresso do teste continua salvo.</p></section>
+    <div class="price-card"><ul>${['Cronograma que se ajusta sozinho', `${n.qs}+ questões comentadas`, `${n.cs}+ flashcards com revisão espaçada`, 'Simulados, caderno de erros e painel', 'Acesso por 1 ano'].map(t => `<li>${CHECK}${t}</li>`).join('')}</ul>
+    <div class="price">R$ 97</div><div class="muted small" style="margin-bottom:14px">pagamento único · Pix ou cartão em até 12x</div>
+    <a class="btn full xl" href="${BUY_URL}">Desbloquear meu plano</a>
+    <div class="guar"><span>🛡️</span><div><b>Garantia de 7 dias</b><div class="small muted">Não gostou? Reembolso pela Kiwify.</div></div></div></div>
+    <p class="center small muted" style="margin-top:14px">Já comprou? <a href="#" id="lg" class="acc">Entre com seu e-mail</a></p></div>`;
+  $('#bk').onclick = () => go('hoje');
+  $('#lg').onclick = e => { e.preventDefault(); go('login'); };
+}
 function renderGate() {
-  $('#nav').classList.add('hidden');
+  $('#nav').classList.add('hidden'); hideTrialBar();
   const comprou = /comprou=1/.test(location.search);
-  const venda = comprou ? '' : `<div style="margin-top:6vh"><div class="landing-ic">P</div>
-    <h1>Pare de estudar sem rumo para concurso</h1>
-    <p class="muted" style="margin:10px 0 18px">O Plano Posse monta seu cronograma de estudos para concursos de nível médio e reorganiza tudo sozinho quando você perde um dia.</p>
-    <div class="card"><ul style="margin:0;padding-left:18px;line-height:1.7">
-      <li><b>Diagnóstico em 2 minutos</b> e plano semanal feito para as suas horas</li>
-      <li><b>Mais de 600 questões comentadas</b>, com o porquê de cada resposta</li>
-      <li>Resumos diretos, <b>flashcards com revisão espaçada</b> e simulados</li>
-      <li>Caderno de erros e painel mostrando onde você perde pontos</li>
-      <li>Base de nível médio (Português, RLM, Informática, Constitucional, Administrativo) + <b>trilhas</b> para Tribunais, INSS, carreiras policiais e Ética</li>
-    </ul></div>
-    <div class="card" style="text-align:center"><div class="muted small">Acesso por 1 ano, no celular ou no computador</div>
-      <div style="font-size:34px;font-weight:900;margin:6px 0">R$ 97</div>
-      <a class="btn full" href="${BUY_URL}" style="display:block;text-decoration:none">Quero meu plano</a>
-      <div class="tiny" style="margin-top:10px">Pagamento seguro pela Kiwify · 7 dias de garantia</div></div>
-    <h2 style="margin-top:28px">Já comprou? Entre aqui</h2></div>`;
-  app.innerHTML = `<div class="ob">${venda}<div style="margin-top:${comprou ? '8vh' : '6px'}">${comprou ? '<div class="landing-ic">P</div><h1>Compra recebida! 🎉</h1>' : ''}
+  app.innerHTML = `<div class="ob"><div style="margin-top:8vh"><div class="landing-ic">P</div><h1>${comprou ? 'Compra recebida! 🎉' : 'Entrar no Plano Posse'}</h1>
     <p class="muted" style="margin:10px 0 18px">Use o mesmo e-mail da sua compra na Kiwify.${comprou ? ' Se não entrar de primeira, aguarde 1 minuto e tente de novo.' : ''}</p>
     <form id="gf"><input type="email" id="ge" placeholder="seu@email.com" autocomplete="email" required style="font-size:16px">
     <button class="btn full" id="gb" style="margin-top:12px">Entrar</button></form>
     <p class="small" id="gm" style="margin-top:14px;color:var(--bad)"></p>
+    ${comprou ? '' : '<p class="muted small" style="margin-top:20px"><a href="#" id="vt" class="acc">Voltar</a></p>'}
     <p class="tiny" style="margin-top:26px">Seu progresso fica salvo neste aparelho. Em outro aparelho, entre com o mesmo e-mail e use Ajustes > Backup para levar o progresso.</p></div></div>`;
+  const vt = $('#vt'); if (vt) vt.onclick = e => { e.preventDefault(); go('hoje'); };
   $('#gf').onsubmit = e => {
     e.preventDefault();
     const email = $('#ge').value.trim().toLowerCase(); const b = $('#gb'); b.disabled = true; b.textContent = 'Conferindo...';
     fetch('/api/acesso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) })
       .then(r => r.json()).then(d => {
-        if (d.ok) { st.acesso = { ok: true, email, token: d.token, check: Date.now() }; save(); render(); toast('Acesso liberado. Bons estudos!'); }
+        if (d.ok) { st.acesso = { ok: true, email, token: d.token, check: Date.now() }; save(); hideTrialBar(); route = { name: 'hoje', arg: null }; render(); toast('Acesso liberado. Bons estudos!'); }
         else { $('#gm').textContent = 'Não encontramos uma compra aprovada com este e-mail. Confira se é o mesmo e-mail usado na Kiwify. Se você acabou de comprar, aguarde 1 minuto e tente de novo.'; b.disabled = false; b.textContent = 'Entrar'; }
       }).catch(() => { $('#gm').textContent = 'Sem conexão. Tente de novo em instantes.'; b.disabled = false; b.textContent = 'Entrar'; });
   };
@@ -259,10 +386,16 @@ let route = { name: 'hoje', arg: null };
 function go(name, arg) { route = { name, arg }; window.scrollTo(0, 0); render(); }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.go));
 function render() {
-  if (needGate()) return renderGate();
+  const tr = trial();
+  if (tr && (route.name === 'login' || /comprou=1/.test(location.search))) return renderGate();
+  if (tr && route.name === 'paywall') return renderPaywall();
+  if (tr && !st.profile && !trialStarted) return renderSales();
+  if (!tr) hideTrialBar();
   setSubj(st.profile ? st.profile.concurso : (ob && ob.concurso));
-  if (!st.profile) { $('#nav').classList.add('hidden'); return renderOnboarding(); }
+  if (!st.profile) { $('#nav').classList.add('hidden'); hideTrialBar(); return renderOnboarding(); }
+  if (tr && route.name === 'revisao' && trialData().c >= TRIAL_C) return renderPaywall();
   $('#nav').classList.remove('hidden');
+  if (tr) trialBar();
   const tab = { hoje: 'hoje', bloco: 'hoje', semana: 'semana', estudar: 'estudar', materia: 'estudar', topico: 'estudar', quiz: 'estudar', cards: 'cards', revisao: 'cards', painel: 'painel', ajustes: 'painel' }[route.name];
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
   ({ hoje: vHoje, bloco: vBloco, semana: vSemana, estudar: vEstudar, materia: vMateria, topico: vTopico, quiz: vQuiz, cards: vCards, revisao: vRevisao, painel: vPainel, ajustes: vAjustes }[route.name] || vHoje)(route.arg);
@@ -272,7 +405,7 @@ const header = (title, sub) => `<div class="top"><div class="brand"><span class=
 /* ---------- onboarding / diagnóstico ---------- */
 let ob = null;
 function renderOnboarding() {
-  if (!ob) ob = { step: 0, concurso: null, prova: '', semData: false, horas: 2, dias: [1, 2, 3, 4, 5], nivel: { port: 2, rlm: 2, info: 2, const: 2, adm: 2 } };
+  if (!ob) ob = { step: trialStarted ? 1 : 0, concurso: null, prova: '', semData: false, horas: 2, dias: [...new Set([1, 2, 3, 4, 5, new Date().getDay()])].sort(), nivel: { port: 2, rlm: 2, info: 2, const: 2, adm: 2 } };
   const total = 5, s = ob.step;
   const bar = s > 0 ? `<div class="progress"><i style="width:${s / total * 100}%"></i></div>` : '';
   let body = '', can = true;
@@ -474,6 +607,7 @@ function vTopico({ s, t }) {
 let quiz = null;
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startQuiz(ids, opt = {}) {
+  if (trial()) { const left = TRIAL_Q - trialData().q; if (left <= 0) return go('paywall'); ids = ids.slice(0, left); }
   quiz = { ids: opt.shuffle ? shuffle(ids) : ids, i: 0, ans: {}, title: opt.title || 'Questões', simulado: !!opt.simulado, bloco: opt.bloco || null, t0: Date.now(), finished: false };
   go('quiz');
 }
@@ -493,6 +627,7 @@ function startErros() { const ids = errosIds(); if (!ids.length) return toast('S
 function record(id, ok) {
   const r = st.qlog[id] || (st.qlog[id] = { n: 0, ok: 0, last: null });
   r.n++; if (ok) r.ok++; r.last = ok;
+  if (trial()) trialData().q++;
   const dl = dayLog(); dl.q++; if (ok) dl.ok++;
   save();
 }
@@ -595,6 +730,7 @@ function vRevisao(arg = {}) {
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
     const g = +b.dataset.g;
     if (!rv.livre) gradeCard(id, g); else { st.cardsTotal++; dayLog().c++; save(); }
+    if (trial()) { trialData().c++; save(); if (trialData().c >= TRIAL_C) return go('paywall'); }
     rv.q.shift(); rv.n++;
     if (g === 0) rv.q.push(id);
     rv.flip = false; render();
