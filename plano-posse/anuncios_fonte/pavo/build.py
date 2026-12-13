@@ -74,7 +74,10 @@ for k, b in enumerate(cfg.get('broll', [])):
     fc.append(f"[{last}][b{k}]overlay=enable='between(t,{b['s']},{b['e']})':eof_action=pass[v{k}]")
     last = f'v{k}'
 fc.append(f"[{last}]ass={work}/cap.ass[vout]")
-run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', '0:a', '-t', f'{dur_talk:.3f}',
+amap = '0:a'
+if cfg.get('audio'):
+    inputs += ['-i', cfg['audio']]; amap = f'{len(cfg.get("broll", [])) + 1}:a'
+run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', amap, '-t', f'{dur_talk:.3f}',
      '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-ac', '2', f'{work}/talk.mp4'])
 
 # 4. cartão final (PNG pronto) + música leve
