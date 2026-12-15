@@ -243,6 +243,7 @@ body.lp-on #app{max-width:none;padding:0}
 .lp-cap{font-size:13px;color:var(--ink3);margin:10px 0 0}
 .lp-sec{padding:72px 0}
 .lp-sec.alt{background:#fff;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.lp-sec{border-radius:0;border-left:0!important;border-right:0!important;margin:0;box-shadow:none}
 .lp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .lp-tcard{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:20px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(15,27,45,.05)}
 .lp-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--gs);color:var(--g2);padding:4px 9px;border-radius:7px;margin-bottom:12px}
