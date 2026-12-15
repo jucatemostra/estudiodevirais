@@ -1,9 +1,9 @@
 :root{
-  --bg:#0f1218; --card:#181c25; --card2:#1f2430; --line:#2a3040;
-  --tx:#eef1f6; --tx2:#a7afc0; --tx3:#6f788b;
-  --acc:#2fbf71; --acc2:#25a361; --accSoft:rgba(47,191,113,.12);
-  --bad:#eb6263; --badSoft:rgba(235,98,99,.12); --warn:#d28e05;
-  --blue:#338ced; --r:14px;
+  --bg:#f6f8fb; --card:#ffffff; --card2:#f1f4f9; --line:#e3e8f0;
+  --tx:#0f1b2d; --tx2:#46566e; --tx3:#7a879b;
+  --acc:#16a05a; --acc2:#0e8a4b; --accSoft:#e8f7ee;
+  --bad:#d64545; --badSoft:#fdeeee; --warn:#c27c0e;
+  --blue:#2457d6; --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.5}
@@ -304,3 +304,31 @@ body.lp-on #app{max-width:none;padding:0}
   .lp h1{font-size:32px}.lp-nums{gap:18px}.lp-nums b{font-size:24px}.lp-pl,.lp-pr{padding:24px}
   .lp-cmp>div{padding:10px;font-size:13px}.lp-ctas .lbtn{width:100%}.lp-head .lbtn.sm{padding:7px 10px;font-size:12.5px}
 }
+
+/* ===== tema claro do app (teste e área do aluno) ===== */
+html,body{font-size:16px}
+.card{box-shadow:0 2px 10px rgba(15,27,45,.04)}
+.btn,.check.on,.alt.right .l,.step .num,.landing-ic,.seg button.on,.brand .logo{color:#fff}
+.btn{box-shadow:0 6px 16px rgba(22,160,90,.22)}
+.btn.ghost{background:#fff;box-shadow:none}
+input,select{background:#fff}
+.nav{background:rgba(255,255,255,.97);box-shadow:0 -4px 16px rgba(15,27,45,.05)}
+.hero{background:linear-gradient(135deg,#e7f6ee,#eef3ff);border-color:#cfe9db;color:var(--tx)}
+.stat{background:#fff;border:1px solid var(--line)}
+.notice{background:#fff7e6;border-color:#f3d79a;color:#8a5a00}
+.notice.ok{background:var(--accSoft);border-color:#bfe5cf;color:#0e7a43}
+.resumo li,.coment{color:var(--tx)}
+.fc-face.back{background:#e8f7ee;border-color:#bfe5cf}
+.grade .g1{color:var(--warn)}
+.price-card{background:#fff;border-color:#bfe5cf;box-shadow:0 20px 50px rgba(15,27,45,.08)}
+#trialbar{background:#e8f7ee;border-bottom-color:#bfe5cf;color:var(--tx)}
+.opt{box-shadow:0 1px 4px rgba(15,27,45,.04)}
+.opt b{font-size:16px}
+.ob h1{font-size:27px}
+.ob p.muted{font-size:16px}
+.ob-step{font-size:13px;font-weight:700;color:var(--acc2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.ob-help{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--tx2);margin-top:14px}
+.ob-help b{color:var(--tx)}
+.offer-c{background:linear-gradient(135deg,#e7f6ee,#fff);border-color:#bfe5cf}
+.sub .ic{color:#fff}
+.ic{width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;font-weight:800;font-size:11px;color:#fff;flex:none}

@@ -479,7 +479,7 @@ let ob = null;
 function renderOnboarding() {
   if (!ob) ob = { step: trialStarted ? 1 : 0, concurso: null, prova: '', semData: false, horas: 2, dias: [...new Set([1, 2, 3, 4, 5, new Date().getDay()])].sort(), nivel: { port: 2, rlm: 2, info: 2, const: 2, adm: 2 } };
   const total = 5, s = ob.step;
-  const bar = s > 0 ? `<div class="progress"><i style="width:${s / total * 100}%"></i></div>` : '';
+  const bar = s > 0 ? `<div class="progress"><i style="width:${s / total * 100}%"></i></div><div class="ob-step">${s < 5 ? `Passo ${s} de 4 · leva 2 minutos` : 'Pronto'}</div>` : '';
   let body = '', can = true;
   if (s === 0) {
     app.innerHTML = `<div class="ob">
@@ -499,7 +499,8 @@ function renderOnboarding() {
   if (s === 1) {
     can = !!ob.concurso;
     body = `<h1>Qual concurso você quer passar?</h1><p class="muted">Isso define o peso de cada matéria no seu plano.</p>
-      <div class="opts">${Object.entries(CONCURSOS).map(([k, c]) => `<button class="opt ${ob.concurso === k ? 'on' : ''}" data-c="${k}"><b>${c.nome}</b><span>${c.desc}</span></button>`).join('')}</div>`;
+      <div class="opts">${Object.entries(CONCURSOS).map(([k, c]) => `<button class="opt ${ob.concurso === k ? 'on' : ''}" data-c="${k}"><b>${c.nome}</b><span>${c.desc}</span></button>`).join('')}</div>
+      <div class="ob-help"><b>Não sabe ainda?</b> Escolha "Ainda não escolhi". Dá para trocar depois em Ajustes.</div>`;
   }
   if (s === 2) {
     can = ob.semData || (ob.prova && ob.prova > today());
@@ -516,7 +517,8 @@ function renderOnboarding() {
   }
   if (s === 4) {
     SUBJ.forEach(m => { if (!ob.nivel[m.id]) ob.nivel[m.id] = 2; });
-    body = `<h1>Como você está em cada matéria?</h1><p class="muted">Matérias fracas ganham mais tempo. Depois o app ajusta sozinho pelos seus acertos.</p>
+    body = `<h1>Como você está em cada matéria?</h1><p class="muted">Toque em <b>Fraco</b>, <b>Médio</b> ou <b>Forte</b> em cada matéria. Se não souber, deixe em Médio.</p>
+      <div class="ob-help">As matérias fracas ganham mais tempo no plano. Depois o app se ajusta sozinho pelos seus acertos nas questões.</div>
       <div style="margin:14px 0">${SUBJ.map(m => `<div class="lvl"><div class="row">${subIcon(m.id)}<b class="small">${m.nome}</b></div>
       <div class="seg" data-s="${m.id}">${[[1, 'Fraco'], [2, 'Médio'], [3, 'Forte']].map(([v, l]) => `<button class="${ob.nivel[m.id] === v ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('')}</div>`;
   }
@@ -599,7 +601,7 @@ function vHoje() {
   app.innerHTML = header('', `<button class="pill" id="aj">Ajustes</button>`) + `
     <div class="hero"><div class="muted small">${hi} · ${DIAS_L[new Date().getDay()]}, ${fmtDate(td)}</div>
       <div class="row between" style="margin-top:6px;align-items:flex-end"><div><div class="big">${dLeft != null ? dLeft : '—'}</div><div class="muted small">${dLeft != null ? (dLeft === 1 ? 'dia para a prova' : 'dias para a prova') : 'sem data de prova definida'}</div></div>
-      ${retaFinal() ? '<span class="pill" style="color:#f0c46a">Reta final</span>' : `<span class="pill">${CONCURSOS[p.concurso].nome}</span>`}</div>
+      ${retaFinal() ? '<span class="pill" style="color:var(--warn)">Reta final</span>' : `<span class="pill">${CONCURSOS[p.concurso].nome}</span>`}</div>
       <div class="stats"><div class="stat"><b>${streak()}</b><span>dias seguidos</span></div><div class="stat"><b>${pct(all.n ? all.ok / all.n : null)}</b><span>de acerto</span></div><div class="stat"><b>${dc.due.length}</b><span>cards vencidos</span></div></div></div>
     ${miss ? `<div class="notice">Ficaram ${miss} ${miss === 1 ? 'bloco' : 'blocos'} para trás nesta semana. Já redistribuí esse tempo nos próximos dias, priorizando as matérias atrasadas.</div>` : ''}
     ${blocks ? `<div class="row between"><h2>Plano de hoje</h2><span class="muted small">${fmtMin(doneMin)} de ${fmtMin(totMin)}</span></div>
