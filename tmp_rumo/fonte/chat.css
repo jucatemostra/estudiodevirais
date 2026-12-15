@@ -1,0 +1,38 @@
+body{background:#0c0a12;color:#f3f1fa}
+.mut{color:#a09bb5}
+.logo b{background:linear-gradient(135deg,#9b7bff,#ff5fae);-webkit-background-clip:text;color:transparent}
+h1{font-size:38px;background:linear-gradient(135deg,#ffd166,#ff8fb8);-webkit-background-clip:text;color:transparent;line-height:1.1}
+h2{color:#fff}
+.card,.faq{background:#17141f;box-shadow:none;border:1px solid #262236}
+.btn{background:linear-gradient(135deg,#7a4dff,#b14dff);box-shadow:0 10px 30px #7a4dff55}
+.lista li:before{color:#b89bff}
+.barra .tr{background:#2a2638}
+.prof{border-color:#262236}
+.pct{color:#b89bff}
+.mock{background:#17141f;border-color:#2a2638;box-shadow:0 20px 60px #7a4dff33}
+.tag{background:#2a2346;color:#c9b6ff}
+.code{background:#2a2346;color:#d7c8ff}
+.social{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#cfc8e6;background:#17141f;border:1px solid #2a2638;border-radius:30px;padding:6px 12px;margin-top:18px}
+/* CHAT */
+#s-chat{display:flex;flex-direction:column;min-height:calc(100vh - 60px)}
+.topo{position:sticky;top:0;background:#0c0a12;padding:10px 0 8px;z-index:3;display:flex;align-items:center;gap:12px}
+.topo .prog{flex:1;margin:0;height:6px;background:#2a2638}
+#msgs{flex:1;padding:10px 0 20px}
+.m{max-width:86%;margin:10px 0;line-height:1.45;font-size:17px;animation:ap .25s ease}
+.m.bot{color:#f3f1fa}
+.m.eu{margin-left:auto;background:#2a2346;color:#fff;padding:10px 15px;border-radius:18px 18px 4px 18px;width:fit-content}
+.m.bot b{color:#ffd166}
+.dig span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8c84a8;margin-right:5px;animation:pu 1s infinite}
+.dig span:nth-child(2){animation-delay:.15s}.dig span:nth-child(3){animation-delay:.3s}
+@keyframes pu{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes ap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#resp{position:sticky;bottom:0;background:linear-gradient(transparent,#0c0a12 18%);padding:18px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #3a3452;background:#17141f;color:#f3f1fa;border-radius:22px;padding:11px 16px;font-size:16px;font-weight:600;cursor:pointer}
+.chips button:active,.chips button:hover{border-color:#9b7bff;background:#241d3a}
+.entrada{display:flex;gap:8px}
+.entrada input{flex:1;margin:0;background:#17141f;border:1px solid #3a3452;color:#fff}
+.entrada button{border:0;border-radius:14px;padding:0 18px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7a4dff,#b14dff);cursor:pointer}
+.pular{background:none;border:0;color:#a09bb5;font-size:14px;margin-top:8px;cursor:pointer}
+.passo i{background:linear-gradient(135deg,#7a4dff,#ff5fae)}
+#s-chat.hide{display:none}

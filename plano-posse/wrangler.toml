@@ -1,0 +1,11 @@
+name = "plano-posse"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[vars]
+ACESSO_LIVRE = "teste@planoposse.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "plano-posse-db"
+database_id = "1ad6546d-9136-431f-84cb-ad835560cf18"
