@@ -224,7 +224,7 @@ function oferta(el) {
     <div class="fixo"><a class="btn" href="#" id="comprar2">GARANTIR POR R$ 27,90</a></div>`;
   el._depois = () => {
     const ir = e => { e.preventDefault(); evento('InitiateCheckout'); try { if (window.fbq) fbq('track', 'InitiateCheckout'); } catch (x) {}
-      const u = new URL(CHECKOUT); const q = new URLSearchParams(location.search); q.forEach((v, k) => u.searchParams.set(k, v)); location.href = u.toString(); };
+      const u = new URL(CHECKOUT, location.href); const q = new URLSearchParams(location.search); q.forEach((v, k) => u.searchParams.set(k, v)); location.href = u.toString(); };
     $('#comprar').onclick = ir; $('#comprar2').onclick = ir;
     const cd = () => { const ms = fim - new Date(); if (ms <= 0) { $('#cd').textContent = 'últimas horas'; return; }
       const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
