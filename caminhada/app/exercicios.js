@@ -1,6 +1,24 @@
 // Biblioteca de exercícios de apoio (aquecimento e fortalecimento leve).
 // video: arquivo em app/aulas/ (gerado depois com IA). Sem vídeo, mostra só o mapa.
 const EXERCICIOS = {
+  cama_perna: {
+    nome: 'Perna para cima, deitada', tempo: '8 de cada lado', video: 'aulas/cama_perna.mp4',
+    musc: ['flexores', 'quadriceps', 'abdomen'],
+    passos: ['Deite de barriga para cima na cama, uma perna dobrada e a outra esticada.', 'Suba a perna esticada devagar, até onde for confortável.', 'Desça contando até 3 e troque de perna.'],
+    dica: 'Dá para fazer de manhã, antes mesmo de levantar.'
+  },
+  cama_pes: {
+    nome: 'Círculos com os pés, deitada', tempo: '30 s', video: 'aulas/cama_pes.mp4',
+    musc: ['panturrilha'],
+    passos: ['Deitada, pernas esticadas.', 'Faça círculos lentos com os dois pés, para um lado.', 'Depois troque o sentido.'],
+    dica: 'Acorda a circulação das pernas e prepara os tornozelos.'
+  },
+  cama_ponte: {
+    nome: 'Ponte na cama', tempo: '8 vezes', video: 'aulas/cama_ponte.mp4',
+    musc: ['gluteos', 'posteriores', 'lombar'],
+    passos: ['Deitada na cama, joelhos dobrados e pés apoiados.', 'Suba o quadril devagar apertando o bumbum.', 'Desça devagar.'],
+    dica: 'Se o colchão for muito mole, faça mais devagar e com menos altura.'
+  },
   marcha: {
     nome: 'Marcha no lugar', tempo: '1 min', video: 'aulas/marcha.mp4',
     musc: ['flexores', 'quadriceps', 'abdomen'],
@@ -50,6 +68,14 @@ const EXERCICIOS = {
     dica: 'Sem balançar. Alongamento é parado.'
   }
 };
+
+// Grupos por lugar (tela inicial)
+const GRUPOS = [
+  ['NA CAMA', ['cama_perna', 'cama_pes', 'cama_ponte']],
+  ['NA CADEIRA', ['cadeira', 'extensao']],
+  ['EM PÉ, NA SALA', ['marcha', 'calcanhar', 'lateral', 'ombros', 'alonga']],
+  ['NO CHÃO', ['ponte']]
+];
 
 // Rotina de apoio por semana (aquecimento antes, fortalecimento/alongamento depois)
 const ROTINA = [

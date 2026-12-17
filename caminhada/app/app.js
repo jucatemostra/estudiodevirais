@@ -63,7 +63,8 @@ function inicio() {
     <div class="etapa">SEU CALENDÁRIO</div>
     <div class="grade">${Array.from({ length: 28 }, (_, k) => { const d = k + 1; const c = P.feitos.includes(d) ? 'feito' : d === n ? 'atual' : d > n ? 'bloq' : ''; return `<button class="dia ${c}" data-d="${d}">${P.feitos.includes(d) ? '✓' : d}</button>`; }).join('')}</div>
     <div class="etapa">EXERCÍCIOS DE APOIO</div>
-    ${Object.keys(EXERCICIOS).map(cartao).join('')}`);
+    <div class="card"><p>🏠 <b>Cansa fácil?</b> Comece em casa: 5 minutos na cama e na cadeira todo dia. Quando as pernas ficarem firmes, vá para a caminhada.</p></div>
+    ${GRUPOS.map(([t, ids]) => `<div class="etapa" style="margin-top:10px;font-size:12px">${t}</div>` + ids.map(cartao).join('')).join('')}`);
   $('#ir').onclick = () => abreDia(n);
   main.querySelectorAll('.dia').forEach(b => b.onclick = () => { const d = +b.dataset.d; if (d <= n) abreDia(d); });
   ligaCartoes();

@@ -195,6 +195,7 @@ function resultado(el) {
     <div class="card"><h3>Como seu tempo de caminhada vai crescer</h3>${grafico(pl)}
       <p style="font-size:13.5px;color:#7a6f78">Aumenta um degrau por semana, no seu ritmo. Cada ciclo é 3 min rápido + 3 min devagar.</p></div>
     ${pl.joelho ? `<div class="card"><h3>🦵 Ajuste para as articulações</h3><p>Como você marcou dores, o seu "rápido" é um <b>passo firme sem trotar</b>, em terreno plano, e o plano inclui alongamentos de 5 minutos no fim.</p></div>` : ''}
+    ${R.caminha === 'Quase nada' ? `<div class="card"><h3>🏠 Começo em casa</h3><p>Se cansar fácil, comece pelos exercícios na cama e na cadeira (5 minutos). Quando as pernas ficarem firmes, você passa para a caminhada no seu ritmo.</p></div>` : ''}
     <div class="ilu">${ILU.calendario(0)}</div>
     <button class="btn pulsa" id="cont">VER MEU PLANO COMPLETO</button>`;
   $('#cont', el).onclick = () => { evento('VerOferta'); prox(); };
@@ -207,7 +208,7 @@ function oferta(el) {
     <div class="card"><h3>O que você recebe hoje</h3><ul class="lista">
       <li><span class="ok">✓</span><span><b>Plano de 28 dias personalizado</b> (começa com ${pl.semanas[0]} ciclos e chega a ${pl.semanas[3]})</span></li>
       <li><span class="ok">✓</span><span><b>App com timer e voz</b> que avisa quando acelerar e quando desacelerar. Funciona no celular, sem instalar nada</span></li>
-      <li><span class="ok">✓</span><span><b>8 exercícios de apoio em vídeo</b>: um vídeo mostra cada movimento e uma imagem destaca os músculos que trabalham (pernas, glúteos, panturrilha, ombros)</span></li>
+      <li><span class="ok">✓</span><span><b>11 exercícios de apoio em vídeo, para fazer em casa</b>: na cama, na cadeira e em pé. Cada um mostra o movimento e os músculos que trabalham</span></li>
       <li><span class="ok">✓</span><span><b>Versão para dentro de casa</b> (marcha no lugar) para dias de chuva</span></li>
       <li><span class="ok">✓</span><span><b>Aquecimento e alongamento guiados</b> de 5 minutos</span></li>
       <li><span class="ok">✓</span><span><b>Calendário de 28 dias</b> pra marcar cada vitória</span></li></ul></div>
