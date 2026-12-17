@@ -65,7 +65,15 @@ function prox() { vai(i + 1); }
 $('#voltar').onclick = () => { if (hist.length) { i = hist.pop(); render(); } };
 
 function txt(v) { return typeof v === 'function' ? v() : v; }
-function evento(nome) { try { if (window.fbq) fbq('trackCustom', nome); } catch (e) {} }
+// Contador de funil grátis (sem dados pessoais): reaproveita o endpoint do Plano Posse, marcado com x='cj'.
+const FUNIL = { Visita: 'lp_view', QuizInicio: 'trial_start', QuizFim: 'plan_ready', VerOferta: 'paywall_view', InitiateCheckout: 'buy_click' };
+function conta(nome) {
+  const ev = FUNIL[nome]; if (!ev) return;
+  try { const utm = new URLSearchParams(location.search).get('utm_content') || '';
+    navigator.sendBeacon('https://plano-posse.pages.dev/api/evento', JSON.stringify({ ev, utm, x: 'cj' })); } catch (e) {}
+}
+function evento(nome) { conta(nome); try { if (window.fbq) fbq('trackCustom', nome); } catch (e) {} }
+evento('Visita');
 
 function render() {
   const t = TELAS[i];
