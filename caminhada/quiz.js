@@ -207,7 +207,7 @@ function oferta(el) {
     <div class="card"><h3>O que você recebe hoje</h3><ul class="lista">
       <li><span class="ok">✓</span><span><b>Plano de 28 dias personalizado</b> (começa com ${pl.semanas[0]} ciclos e chega a ${pl.semanas[3]})</span></li>
       <li><span class="ok">✓</span><span><b>App com timer e voz</b> que avisa quando acelerar e quando desacelerar. Funciona no celular, sem instalar nada</span></li>
-      <li><span class="ok">✓</span><span><b>8 exercícios de apoio em vídeo</b>: uma professora mostra cada movimento e uma imagem destaca os músculos que trabalham (pernas, glúteos, panturrilha, ombros)</span></li>
+      <li><span class="ok">✓</span><span><b>8 exercícios de apoio em vídeo</b>: um vídeo mostra cada movimento e uma imagem destaca os músculos que trabalham (pernas, glúteos, panturrilha, ombros)</span></li>
       <li><span class="ok">✓</span><span><b>Versão para dentro de casa</b> (marcha no lugar) para dias de chuva</span></li>
       <li><span class="ok">✓</span><span><b>Aquecimento e alongamento guiados</b> de 5 minutos</span></li>
       <li><span class="ok">✓</span><span><b>Calendário de 28 dias</b> pra marcar cada vitória</span></li></ul></div>
