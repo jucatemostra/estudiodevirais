@@ -17,6 +17,12 @@ def seg_split(vid,img,d,out):
         f"[1:v]scale={W}:{H},crop=360:{H}:180:0,zoompan=z='1+0.0006*on':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=360x{H}:fps={FPS},trim=duration={d}[b];"
         f"[a][b]hstack,drawbox=x=357:y=0:w=6:h={H}:color=white@1:t=fill[v]")
     run(['ffmpeg','-v','error','-y','-i',vid,'-loop','1','-i',img,'-filter_complex',fc,'-map','[v]',*ENC,'-t',str(d),out])
+def seg_stack(vid,img,d,out,ss=0):
+    sd=dur(vid)-ss; sp=min(1.0,sd/d)
+    fc=(f"[0:v]trim=start={ss},setpts=(PTS-STARTPTS)/{sp},scale={W}:-2,crop={W}:640,fps={FPS},trim=duration={d}[a];"
+        f"[1:v]scale={W}:{H},crop={W}:640,zoompan=z='1+0.0006*on':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x640:fps={FPS},trim=duration={d}[b];"
+        f"[a][b]vstack,drawbox=x=0:y=637:w={W}:h=6:color=white@1:t=fill[v]")
+    run(['ffmpeg','-v','error','-y','-i',vid,'-loop','1','-i',img,'-filter_complex',fc,'-map','[v]',*ENC,'-t',str(d),out])
 def phone_png(shot,out,sw=400):
     im=Image.open(shot).convert('RGB'); sh=int(im.height*sw/im.width); im=im.resize((sw,sh))
     b=22; P=Image.new('RGBA',(sw+2*b,sh+2*b),(0,0,0,0)); d=ImageDraw.Draw(P)
@@ -68,7 +74,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if w[-1] in '.,:!?': ch.append(cur); cur=[]
     if cur: ch.append(cur)
     for k,c in enumerate(ch):
-        endc=ch[k+1][0][1] if k+1<len(ch) else min(c[-1][2]+0.4,hide_from)
+        endc=min(ch[k+1][0][1],c[-1][2]+0.5) if k+1<len(ch) else min(c[-1][2]+0.4,hide_from)
         for j,(w,s,e) in enumerate(c):
             en=c[j+1][1] if j+1<len(c) else endc
             parts=[]
@@ -96,6 +102,7 @@ def build(name,shots,tag):
         d=round(cut[i+1]-s[0],3); o=f'{T}/{name}_{i:02d}.mp4'; kind=s[1]
         if kind=='clip': seg_clip(f'{CL}/{s[2]}.mp4',d,o,ss=s[3] if len(s)>3 else 0)
         elif kind=='split': seg_split(f'{AU}/{s[2]}.mp4',f'{AU}/{s[2]}_musc.jpg',d,o)
+        elif kind=='stack': seg_stack(f'{CL}/{s[2]}.mp4',f'{CL}/{s[3]}.jpg',d,o)
         elif kind=='phone': seg_phone(f'{CL}/{s[2]}.mp4',s[3],d,o)
         elif kind=='img': seg_img(s[2],d,o)
         elif kind=='end': endcard(T+'/end.png'); seg_img(T+'/end.png',d,o)
