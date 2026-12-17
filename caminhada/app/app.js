@@ -127,13 +127,37 @@ function bip(f = 880, t = .18) {
     o.start(); o.stop(audio.currentTime + t);
   } catch (e) {}
 }
-function fala(txt) {
+const AUDIO_FALA = {
+  'Vamos começar. Três minutos de caminhada leve para aquecer.': 'aquecimento',
+  'Agora acelere! Passos firmes e braços balançando.': 'rapido',
+  'Muito bem. Agora diminua o ritmo e respire.': 'devagar',
+  'Último trecho. Caminhe devagar para o corpo se acalmar.': 'desacelerar',
+  'Caminhada leve. Ritmo confortável, sem pressa.': 'leve',
+  'Em dez segundos, acelere.': 'aviso_acelere',
+  'Em dez segundos, diminua.': 'aviso_diminua',
+  'Parabéns! Caminhada concluída.': 'fim'
+};
+const somFala = {};
+Object.values(AUDIO_FALA).forEach(n => { try { const a = new Audio('audio/' + n + '.mp3'); a.preload = 'auto'; somFala[n] = a; } catch (e) {} });
+let falaAtual;
+function falaRobo(txt) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; u.rate = .95;
     const v = speechSynthesis.getVoices().find(v => v.lang === 'pt-BR'); if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch (e) {}
+}
+function calaFala() {
+  try { if (falaAtual) { falaAtual.pause(); falaAtual.currentTime = 0; } } catch (e) {}
+  try { speechSynthesis.cancel(); } catch (e) {}
+}
+function fala(txt) {
+  calaFala();
+  const a = somFala[AUDIO_FALA[txt]];
+  if (!a) return falaRobo(txt);
+  falaAtual = a;
+  try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => falaRobo(txt)); } catch (e) { falaRobo(txt); }
 }
 const FALAS = {
   Aquecimento: 'Vamos começar. Três minutos de caminhada leve para aquecer.',
@@ -180,11 +204,11 @@ function timer(D) {
       fimBloco = Date.now() + resto / VEL; pausado = false; tk = setInterval(passo, 250); seguraTela();
       $('#play').textContent = 'PAUSAR';
     } else {
-      resto = (fimBloco - Date.now()) * VEL; pausado = true; clearInterval(tk); soltaTela(); speechSynthesis.cancel();
+      resto = (fimBloco - Date.now()) * VEL; pausado = true; clearInterval(tk); soltaTela(); calaFala();
       $('#play').textContent = 'CONTINUAR';
     }
   };
-  $('#sair').onclick = () => { clearInterval(tk); soltaTela(); speechSynthesis.cancel(); abreDia(D.d); };
+  $('#sair').onclick = () => { clearInterval(tk); soltaTela(); calaFala(); abreDia(D.d); };
 }
 
 liberado() ? inicio() : trava();
