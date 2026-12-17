@@ -156,8 +156,16 @@ function fala(txt) {
   calaFala();
   const a = somFala[AUDIO_FALA[txt]];
   if (!a) return falaRobo(txt);
-  falaAtual = a;
-  try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => falaRobo(txt)); } catch (e) { falaRobo(txt); }
+  falaAtual = a; a.muted = false;
+  try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+// Celular (principalmente iPhone) só deixa tocar áudio que foi "destravado" num toque.
+// No toque do INICIAR destravamos todas as falas, para nunca cair na voz robótica.
+let falasDestravadas = false;
+function destravaFalas() {
+  if (falasDestravadas) return; falasDestravadas = true;
+  Object.values(somFala).forEach(a => { try { a.muted = true; const p = a.play(); const volta = () => { a.muted = false; if (a !== falaAtual) { a.pause(); a.currentTime = 0; } };
+    if (p && p.then) p.then(volta, () => { a.muted = false; }); else volta(); } catch (e) { a.muted = false; } });
 }
 const FALAS = {
   Aquecimento: 'Vamos começar. Três minutos de caminhada leve para aquecer.',
@@ -199,6 +207,7 @@ function timer(D) {
   const soltaTela = () => { try { trava && trava.release(); } catch (e) {} };
   $('#rel').textContent = mm(resto); pinta();
   $('#play').onclick = () => {
+    destravaFalas();
     if (pausado) {
       if (!fimBloco) anuncia();
       fimBloco = Date.now() + resto / VEL; pausado = false; tk = setInterval(passo, 250); seguraTela();
