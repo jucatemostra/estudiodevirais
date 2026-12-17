@@ -70,3 +70,9 @@ const ILU = (() => {
   }
   return { hero, intervalo, corpoDores, calendario, japao, mulher };
 })();
+
+// Pessoas sempre em foto de IA (nunca desenho em código)
+const foto = (src, alt) => `<img src="${src}" alt="${alt}" style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover">`;
+ILU.hero = () => foto('img/hero.jpg', 'Mulher fazendo caminhada no parque ao nascer do sol');
+ILU.japao = () => foto('img/trilha.jpg', 'Mulher caminhando numa trilha com árvores floridas');
+ILU.corpoDores = () => foto('img/dores.jpg', 'Mulher sentada no banco com a mão no joelho');

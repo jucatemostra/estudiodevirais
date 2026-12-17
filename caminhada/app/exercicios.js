@@ -58,3 +58,9 @@ const ROTINA = [
   { antes: ['marcha', 'calcanhar'], depois: ['cadeira', 'lateral', 'alonga'] },
   { antes: ['marcha', 'ombros', 'calcanhar'], depois: ['cadeira', 'lateral', 'ponte', 'alonga'] }
 ];
+
+const NOMES = {
+  ombros: 'Ombros', abdomen: 'Abdômen', flexores: 'Frente do quadril', quadriceps: 'Coxa (frente)',
+  trapezio: 'Trapézio', lombar: 'Lombar', gluteo_medio: 'Lateral do bumbum', gluteos: 'Glúteos',
+  posteriores: 'Coxa (trás)', panturrilha: 'Panturrilha'
+};

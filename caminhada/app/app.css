@@ -22,6 +22,7 @@
 .ex.aberto .corpo{display:block}
 .palco{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0f1a2e;border-radius:16px;padding:8px}
 .palco.so{grid-template-columns:1fr}
+.palco img.musc{width:100%;border-radius:12px;aspect-ratio:9/16;object-fit:cover;display:block}
 .palco video{width:100%;border-radius:12px;background:#000;aspect-ratio:9/16;object-fit:cover}
 .mapa{display:flex;gap:4px;justify-content:center}
 .vista{width:100%;max-width:150px;height:auto}

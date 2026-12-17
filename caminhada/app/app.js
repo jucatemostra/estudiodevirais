@@ -72,8 +72,8 @@ function inicio() {
 function cartao(id) {
   const e = EXERCICIOS[id];
   return `<div class="ex" data-id="${id}"><div class="topo"><span>${e.nome}</span><small>${e.tempo} ▾</small></div>
-    <div class="corpo"><div class="palco so" data-v="${e.video}">${MAPA.svg(e.musc)}</div>
-    <div class="tags">${e.musc.map(m => `<span>${MAPA.NOMES[m]}</span>`).join('')}</div>
+    <div class="corpo"><div class="palco so" data-v="${e.video}"><img class="musc" src="aulas/${id}_musc.jpg" alt="Músculos trabalhados" onerror="this.remove()"></div>
+    <div class="tags">${e.musc.map(m => `<span>${NOMES[m]}</span>`).join('')}</div>
     <ol>${e.passos.map(p => `<li>${p}</li>`).join('')}</ol><div class="dica">💡 ${e.dica}</div></div></div>`;
 }
 function ligaCartoes() {
