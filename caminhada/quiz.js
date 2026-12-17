@@ -1,5 +1,5 @@
 // Quiz Caminhada Japonesa 28 Dias
-const CHECKOUT = window.CHECKOUT_URL || 'https://pay.kiwify.com.br/CHECKOUT_AQUI';
+const CHECKOUT = window.CHECKOUT_URL || 'https://pay.kiwify.com.br/88v5mbO';
 const R = JSON.parse(localStorage.getItem('cj_quiz') || '{}');
 const salva = () => localStorage.setItem('cj_quiz', JSON.stringify(R));
 const $ = (s, el = document) => el.querySelector(s);
