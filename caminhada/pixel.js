@@ -1,5 +1,5 @@
 // Pixel da Meta (Caminhada Japonesa). Sem ID, nada é carregado.
-window.CJ_PIXEL = '';
+window.CJ_PIXEL = '1923764768793831';
 (function () {
   if (!window.CJ_PIXEL) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
