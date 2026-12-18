@@ -72,7 +72,9 @@ function conta(nome) {
   try { const utm = new URLSearchParams(location.search).get('utm_content') || '';
     navigator.sendBeacon('https://plano-posse.pages.dev/api/evento', JSON.stringify({ ev, utm, x: 'cj' })); } catch (e) {}
 }
-function evento(nome) { conta(nome); try { if (window.fbq) fbq('trackCustom', nome); } catch (e) {} }
+// Eventos padrão da Meta para a campanha otimizar por quem age no quiz.
+const PADRAO = { QuizInicio: 'Lead', QuizFim: 'CompleteRegistration', VerOferta: 'ViewContent' };
+function evento(nome) { conta(nome); try { if (window.fbq) { fbq('trackCustom', nome); if (PADRAO[nome]) fbq('track', PADRAO[nome]); } } catch (e) {} }
 evento('Visita');
 
 function render() {

@@ -8,7 +8,11 @@ const P = JSON.parse(localStorage.getItem('cj_prog') || '{"feitos":[]}');
 const salvaP = () => localStorage.setItem('cj_prog', JSON.stringify(P));
 const main = $('#app');
 
-if (Q.get('acesso')) { localStorage.setItem('cj_acesso', Q.get('acesso').trim().toUpperCase()); history.replaceState(null, '', location.pathname); }
+if (Q.get('acesso')) {
+  localStorage.setItem('cj_acesso', Q.get('acesso').trim().toUpperCase()); history.replaceState(null, '', location.pathname);
+  // Chegou pela página de obrigado da Kiwify: conta a compra uma vez só para a Meta.
+  if (!localStorage.getItem('cj_compra')) { localStorage.setItem('cj_compra', '1'); try { if (window.fbq) fbq('track', 'Purchase', { value: 27.90, currency: 'BRL' }); } catch (e) {} }
+}
 const liberado = () => CODIGOS.includes(localStorage.getItem('cj_acesso') || '');
 
 // mesmo cálculo do quiz
