@@ -222,7 +222,7 @@ function oferta(el) {
       <li><span class="ok">✓</span><span><b>Versão para dentro de casa</b> (marcha no lugar) para dias de chuva</span></li>
       <li><span class="ok">✓</span><span><b>Aquecimento e alongamento guiados</b> de 5 minutos</span></li>
       <li><span class="ok">✓</span><span><b>Calendário de 28 dias</b> pra marcar cada vitória</span></li></ul></div>
-    <div class="preco"><div class="de">de R$ 67,00</div><div class="por"><small>R$</small> 27,90</div><div class="parc">pagamento único de R$ 27,90 · ou 3x de R$ 9,30 sem juros no cartão · acesso imediato</div></div>
+    <div class="preco"><div class="de">de R$ 67,00</div><div class="por"><small>R$</small> 27,90</div><div class="parc">pagamento único de R$ 27,90 · ou parcelado no cartão (com acréscimo) · acesso imediato</div></div>
     <a class="btn pulsa" id="comprar" href="#">QUERO MEU PLANO AGORA</a>
     <p class="sub" style="font-size:13px;margin-top:10px">🔒 Pagamento seguro · Pix ou cartão</p>
     <div class="card selo"><div class="s">7 DIAS<br>GARANTIA</div><p><b>Garantia de 7 dias.</b> Se não gostar, é só pedir o reembolso dentro de 7 dias e você recebe 100% do valor de volta.</p></div>
