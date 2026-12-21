@@ -215,6 +215,9 @@ function oferta(el) {
   const pl = plano();
   const fim = new Date('2026-12-31T23:59:00-03:00');
   el.innerHTML = `<div class="faixa"><div class="peq">PREÇO DE LANÇAMENTO</div><div class="gr">Seu plano + app com timer</div><div>Válido até 31/12 · <span class="tempo" id="cd"></span></div></div>
+    <div class="preco"><div class="de">de R$ 67,00</div><div class="por"><small>R$</small> 27,90</div><div class="parc">pagamento único de R$ 27,90 · ou parcelado no cartão (com acréscimo) · acesso imediato</div></div>
+    <a class="btn pulsa" id="comprar" href="#">QUERO MEU PLANO AGORA</a>
+    <p class="sub" style="font-size:13px;margin-top:10px">🔒 Pagamento seguro · Pix ou cartão · Garantia de 7 dias</p>
     <div class="card"><h3>O que você recebe hoje</h3><ul class="lista">
       <li><span class="ok">✓</span><span><b>Plano de 28 dias personalizado</b> (começa com ${pl.semanas[0]} ciclos e chega a ${pl.semanas[3]})</span></li>
       <li><span class="ok">✓</span><span><b>App com timer e voz</b> que avisa quando acelerar e quando desacelerar. Funciona no celular, sem instalar nada</span></li>
@@ -222,9 +225,6 @@ function oferta(el) {
       <li><span class="ok">✓</span><span><b>Versão para dentro de casa</b> (marcha no lugar) para dias de chuva</span></li>
       <li><span class="ok">✓</span><span><b>Aquecimento e alongamento guiados</b> de 5 minutos</span></li>
       <li><span class="ok">✓</span><span><b>Calendário de 28 dias</b> pra marcar cada vitória</span></li></ul></div>
-    <div class="preco"><div class="de">de R$ 67,00</div><div class="por"><small>R$</small> 27,90</div><div class="parc">pagamento único de R$ 27,90 · ou parcelado no cartão (com acréscimo) · acesso imediato</div></div>
-    <a class="btn pulsa" id="comprar" href="#">QUERO MEU PLANO AGORA</a>
-    <p class="sub" style="font-size:13px;margin-top:10px">🔒 Pagamento seguro · Pix ou cartão</p>
     <div class="card selo"><div class="s">7 DIAS<br>GARANTIA</div><p><b>Garantia de 7 dias.</b> Se não gostar, é só pedir o reembolso dentro de 7 dias e você recebe 100% do valor de volta.</p></div>
     <div class="faq"><h3 style="text-align:center">Perguntas frequentes</h3>
       <details><summary>Serve pra quem nunca fez exercício?</summary><p>Sim. O plano começa com poucos ciclos e sobe um degrau por semana. Na primeira semana são cerca de ${pl.minutos[0]} minutos por dia.</p></details>
